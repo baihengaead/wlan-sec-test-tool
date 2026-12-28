@@ -4,7 +4,7 @@ Author: 白恒aead
 Repositories: https://github.com/baihengaead/wlan-sec-test-tool
 Version: 1.3.1
 """
-import os,sys,datetime,time,threading,ctypes,json
+import os,sys,datetime,time,threading,ctypes,json,html
 import platform
 
 # 根据系统选择 WiFi 库
@@ -272,7 +272,7 @@ class WLANSecTestTool:
         with open(f"{self.log_dir_path}/wifi_test_log_{dt.strftime('%Y%m%d')}.txt","a",encoding='utf-8') as log:
             log.write(dt.strftime('%Y-%m-%d %H:%M:%S')+" >> "+msg)#输出日志到本地文件
         self.ui.txt_log_msg_info.moveCursor(self.win.log_end)
-        self.ui.txt_log_msg_info.insertHtml("<span style='color:"+color+";'>"+dt.strftime('%Y-%m-%d %H:%M:%S')+" >> "+msg.replace('\n', '<br/>')+"</span><br/>")
+        self.ui.txt_log_msg_info.insertHtml("<span style='color:"+color+";'>"+dt.strftime('%Y-%m-%d %H:%M:%S')+" >> "+html.escape(str(msg)).replace('\n', '<br/>')+"</span><br/>")
         self.ui.txt_log_msg_info.moveCursor(self.win.log_end)
 
     # 清空日志消息
@@ -512,6 +512,7 @@ class WLANSecTestTool:
                                 self.win.reset_controls_state.send()
                                 return False
                             pwd = pwd_dict['pwd']
+                            self.win.show_msg.send(f"[密码字典] 第{i}次尝试密码：{pwd}\n","black")
                             result = self.connect(ssid,pwd,'json',i)
                             if result:
                                 self.win.show_info.send('测试完成',f"WiFi[{ssid}]存在安全风险，建议修改密码！")
@@ -533,6 +534,7 @@ class WLANSecTestTool:
                                 self.win.reset_controls_state.send()
                                 return False
                             pwd = line.strip()
+                            self.win.show_msg.send(f"[密码本] 第{i}次尝试密码：{pwd}\n","black")
                             result = self.connect(ssid,pwd,'txt',i)
                             if result:
                                 self.win.show_info.send('测试完成',f"发现WiFi[{ssid}]密码存在安全风险，建议立即修改密码！")
