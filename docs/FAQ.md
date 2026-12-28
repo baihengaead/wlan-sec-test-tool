@@ -57,7 +57,7 @@ CLI 当前仅支持 Windows 与 macOS，Linux 下请使用 GUI 入口（`python 
 
 ## 11. 关于 macOS 的 airport 命令
 
-macOS 14 起 `airport` 已废弃、macOS 15 起移除，项目已改用内置 `wifi_macos.py`（CoreWLAN 主动扫描 + `system_profiler` 备用 + `networksetup` 连接），无需 pywifi。建议安装 `requirements_macos.txt` 中的 `pyobjc-framework-CoreWLAN` 以获得更完整的扫描结果。
+macOS 14 起 `airport` 已废弃、macOS 15 起移除，项目已改用内置 `wifi_macos.py`（CoreWLAN 主动扫描 + `system_profiler` 备用 + `networksetup` 连接），无需 pywifi。建议执行 `pip install -e ".[macos]"` 安装 `pyobjc-framework-CoreWLAN` 以获得更完整的扫描结果。
 
 ## 12. 配置未保存
 
