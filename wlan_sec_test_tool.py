@@ -67,7 +67,6 @@ class MainWindow(QMainWindow):
         self.set_control_state = MainWindow.SignThread(self.ui.centralwidget,self.set_control_enabled,bool,QWidget)
         self.reset_controls_state = MainWindow.SignThread(self.ui.centralwidget,self.tool.reset_controls_state)
         self.set_controls_running_state = MainWindow.SignThread(self.ui.centralwidget,self.tool.set_controls_running_state)
-        self.show_info = MainWindow.SignThread(self.ui.centralwidget,self.showinfo,str,str)
         self.show_warning = MainWindow.SignThread(self.ui.centralwidget,self.showwarning,str,str)
         self.show_error = MainWindow.SignThread(self.ui.centralwidget,self.showerror,str,str)
         #=================================================================#
@@ -515,7 +514,7 @@ class WLANSecTestTool:
                             self.win.show_msg.send(f"[密码字典] 第{i}次尝试密码：{pwd}\n","black")
                             result = self.connect(ssid,pwd,'json',i)
                             if result:
-                                self.win.show_info.send('测试完成',f"WiFi[{ssid}]存在安全风险，建议修改密码！")
+                                self.win.show_msg.send(f"测试完成：WiFi[{ssid}]存在安全风险，建议修改密码！\n","red")
                                 self.win.reset_controls_state.send()
                                 self.iface.disconnect()
                                 return True
@@ -537,11 +536,11 @@ class WLANSecTestTool:
                             self.win.show_msg.send(f"[密码本] 第{i}次尝试密码：{pwd}\n","black")
                             result = self.connect(ssid,pwd,'txt',i)
                             if result:
-                                self.win.show_info.send('测试完成',f"发现WiFi[{ssid}]密码存在安全风险，建议立即修改密码！")
+                                self.win.show_msg.send(f"测试完成：发现WiFi[{ssid}]密码存在安全风险，建议立即修改密码！\n","red")
                                 self.win.reset_controls_state.send()
                                 self.iface.disconnect()
                                 return True
-                        self.win.show_info.send('测试完成',f"暂未发现WiFi[{ssid}]密码存在安全风险，若你的WiFi长期未修改过密码，建议修改密码")
+                        self.win.show_msg.send(f"测试完成：暂未发现WiFi[{ssid}]密码存在安全风险，若你的WiFi长期未修改过密码，建议修改密码\n","black")
                         self.win.reset_controls_state.send()
                 return False
             except Exception as r:
