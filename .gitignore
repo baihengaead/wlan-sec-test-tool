@@ -135,3 +135,7 @@ dmypy.json
 
 # Passwords file
 passwords.txt
+
+.workbuddy/
+.codebuddy/
+.idea/
