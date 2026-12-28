@@ -7,6 +7,13 @@ name = "wlan-sec-test-tool"
 version = "1.3.1"
 description = "无线网络安全测试工具命令行入口"
 requires-python = ">=3.11"
+dependencies = ["PySide6>=6.7.2"]
+
+[project.optional-dependencies]
+win = ["pywifi @ git+https://github.com/baihengaead/pywifi.git@master", "pywin32>=306"]
+linux = ["pywifi @ git+https://github.com/baihengaead/pywifi.git@master"]
+macos = ["pyobjc-core>=10.0", "pyobjc-framework-CoreWLAN>=10.0"]
+build = ["pyinstaller>=6.9.0"]
 
 [project.scripts]
 wlan-sec-test-tool-cli = "wlan_sec_test_tool_cli:main"
