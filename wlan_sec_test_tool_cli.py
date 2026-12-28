@@ -132,7 +132,7 @@ def load_wifi_api() -> WiFiApi:
         try:
             from pywifi import Profile, PyWiFi, const
         except ImportError as exc:
-            raise RuntimeError("缺少依赖：pywifi。请先安装 requirements_win.txt。") from exc
+            raise RuntimeError('缺少依赖：pywifi。请先安装 Windows 平台依赖：pip install -e ".[win]"') from exc
 
         return WiFiApi(
             system=system,
