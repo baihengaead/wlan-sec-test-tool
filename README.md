@@ -44,7 +44,7 @@
 |------|------|
 | **开发语言** | Python 3.11+（推荐 3.11.9） |
 | **GUI** | PySide6 ≥ 6.7.2、Qt Designer (`.ui`) |
-| **无线后端（Windows / Linux）** | [pywifi](https://github.com/baihengaead/pywifi)、pywin32 |
+| **无线后端（Windows / Linux）** | [pywifi](https://github.com/baihengaead/pywifi)、comtypes（Windows）、pywin32（Windows 互斥锁） |
 | **无线后端（macOS）** | 内置 `wifi_macos.py`、CoreWLAN、system_profiler、networksetup |
 | **CLI** | argparse（中文帮助）、`wlan-sec-test-tool-cli` / `wstt` 入口 |
 | **依赖与打包** | pyobjc-framework-CoreWLAN、PyInstaller ≥ 6.9.0（`build` 可选依赖） |
