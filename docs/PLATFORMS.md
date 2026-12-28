@@ -18,7 +18,7 @@
 
 | 平台 / 用途 | WiFi 后端 | 可选依赖组（`extras`） | 额外依赖 |
 |------|-----------|----------------|---------|
-| Windows | [pywifi](https://github.com/baihengaead/pywifi) | `win` | pywifi、pywin32>=306 |
+| Windows | [pywifi](https://github.com/baihengaead/pywifi) | `win` | pywifi、comtypes>=1.1.14、pywin32>=306 |
 | Linux（实验性） | pywifi | `linux` | pywifi |
 | macOS | 内置 `wifi_macos.py`（CoreWLAN） | `macos` | pyobjc-core>=10.0、pyobjc-framework-CoreWLAN>=10.0 |
 | 打包构建 | — | `build` | pyinstaller>=6.9.0 |
