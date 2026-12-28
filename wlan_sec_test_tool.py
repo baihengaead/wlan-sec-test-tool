@@ -221,37 +221,7 @@ class WLANSecTestTool:
         self.run = False
         self.pwd_file_changed = False
         
-        # 安全测试提醒
-        self.show_msg('\n【免责声明】\n本软件（项目）属于开源项目(MIT License)，其所涉及的技术、思路和工具仅限用于以下合法合规场景：\n1、学术研究与安全教学\n2、已授权的渗透测试\n3、个人设备安全测试\n'
-                             '\n任何人不得将其用于非法用途（如：未授权的渗透测试、未经所有者许可的网络访问 等），\n'
-                             '\n在使用本软件（项目）前，请先阅读《中华人民共和国网络安全法》、《中华人民共和国刑法》以及相关法律法规，并查看本软件（项目）的README.md文档（项目仓库地址：https://github.com/baihengaead/wlan-sec-test-tool）。\n'
-                             '\n用户因未遵守本声明或项目仓库中README.md文档的声明而导致的任何法律纠纷、安全事件及财产损失，均由用户自行承担全部责任，与本软件（项目）维护者（开发者）无关。\n'
-                             '\n请确保已仔细阅读并完全理解上述声明和法律参考，您的使用行为将被视为对上述内容的完全接受。\n',"blue")
-        
-        msg_box = QMessageBox()
-        msg_box.setWindowTitle('免责声明')
-        msg_box.setText('本软件（项目）属于开源项目(MIT License)，其所涉及的技术、思路和工具仅限用于以下合法合规场景：\n1、学术研究与安全教学\n2、已授权的渗透测试\n3、个人设备安全测试\n'
-                             '\n任何人不得将其用于非法用途（如：未授权的渗透测试、未经所有者许可的网络访问 等），\n'
-                             '\n在使用本软件（项目）前，请先阅读《中华人民共和国网络安全法》、《中华人民共和国刑法》以及相关法律法规，并查看本软件（项目）的README.md文档（项目仓库地址：https://github.com/baihengaead/wlan-sec-test-tool）。\n'
-                             '\n用户因未遵守本声明或项目仓库中README.md文档的声明而导致的任何法律纠纷、安全事件及财产损失，均由用户自行承担全部责任，与本软件（项目）维护者（开发者）无关。\n'
-                             '\n请确保已仔细阅读并完全理解上述声明和法律参考，您的使用行为将被视为对上述内容的完全接受。\n')
-        msg_box.setIcon(QMessageBox.Icon.Information)
-        msg_box.setStandardButtons(QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Close)
-        msg_box.setButtonText(QMessageBox.StandardButton.Ok, '确定')
-        msg_box.setButtonText(QMessageBox.StandardButton.Close, '关闭')
-        # 设置窗口标志，使其始终置顶
-        msg_box.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
-        # 保存返回值（用于判断按钮点击）
-        result = msg_box.exec()
-        # 检查是否点击了"OK"按钮
-        if result == QMessageBox.StandardButton.Close:
-            sys.exit()
-        else:
-            wlaqf_url = "https://flk.npc.gov.cn/detail?id=021e7d7684474107b8f3febbb1c4f8b5&fileId=&type=&title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%B3%95"
-            xf_url = "https://flk.npc.gov.cn/detail?id=ff808181796a636a0179822a19640c92&fileId=&type=&title=%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95"
-            QDesktopServices.openUrl(QUrl(xf_url))
-            QDesktopServices.openUrl(QUrl(wlaqf_url))
-        
+
         # 创建测试破解对象
         self.crack = self.Crack(self)
         
