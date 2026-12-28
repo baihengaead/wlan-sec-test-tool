@@ -47,7 +47,7 @@
 | **无线后端（Windows / Linux）** | [pywifi](https://github.com/baihengaead/pywifi)、pywin32 |
 | **无线后端（macOS）** | 内置 `wifi_macos.py`、CoreWLAN、system_profiler、networksetup |
 | **CLI** | argparse（中文帮助）、`wlan-sec-test-tool-cli` / `wstt` 入口 |
-| **依赖与打包** | pyperclip、pyobjc-framework-CoreWLAN、PyInstaller ≥ 6.9.0 |
+| **依赖与打包** | pyobjc-framework-CoreWLAN、PyInstaller ≥ 6.9.0（`build` 可选依赖） |
 | **许可证** | MIT License |
 
 ---
@@ -62,24 +62,26 @@
 
 ### 💻 1. 安装依赖
 
-按操作系统选择对应依赖清单：
+按操作系统选择对应的可选依赖（同时安装 CLI 入口 `wstt`）：
 
 **Windows 用户：**
 ```bash
-pip install -r requirements_win.txt
+pip install -e ".[win]"
 ```
 
 **Linux 用户（实验性）：**
 ```bash
-pip install -r requirements_linux.txt
+pip install -e ".[linux]"
 ```
 
 **macOS 用户：**
 ```bash
-pip install -r requirements_macos.txt
+pip install -e ".[macos]"
 ```
 
-> 通用基础依赖见 `requirements.txt`。如需安装命令行入口，可执行 `pip install -e .`。
+> 公共 GUI 依赖见 `requirements.txt`（`pip install -r requirements.txt` 仅安装 `PySide6`）。
+> 需要打包时可执行 `pip install -e ".[build]"` 安装 PyInstaller。
+> PowerShell 中方括号需加引号，避免被解析为通配符。
 
 ### 🖥️ 2. 启动 GUI
 
@@ -114,12 +116,9 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 ```
 wifi-crack-tools/
 ├── 📄 README.md                      # 项目说明（本文件）
-├── 📄 pyproject.toml                 # CLI 入口与包元数据（v1.3.1）
+├── 📄 pyproject.toml                 # CLI 入口、包元数据与平台可选依赖（v1.3.1）
 ├── 📄 LICENSE                        # MIT 开源协议
-├── 📄 requirements.txt               # 通用基础依赖
-├── 📄 requirements_win.txt           # Windows 依赖
-├── 📄 requirements_linux.txt         # Linux 依赖
-├── 📄 requirements_macos.txt         # macOS 依赖
+├── 📄 requirements.txt               # 公共 GUI 依赖（PySide6）
 ├── 🐍 wlan_sec_test_tool.py          # GUI 主程序入口
 ├── 🐍 wlan_sec_test_tool_cli.py      # CLI 主程序入口（中文帮助 / 授权确认）
 ├── 🎨 wlan_sec_test_tool_gui.py      # Qt Designer 生成的界面代码
