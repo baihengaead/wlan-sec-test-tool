@@ -14,32 +14,35 @@
 
 ## 核心模块与依赖矩阵
 
-| 平台 | WiFi 后端 | GUI / CLI 依赖 | 依赖清单 |
+公共 GUI 依赖声明于 `[project].dependencies`（`PySide6>=6.7.2`，同时对应 `requirements.txt`）；平台差异与打包工具声明于 `pyproject.toml` 的 `[project.optional-dependencies]`：
+
+| 平台 / 用途 | WiFi 后端 | 可选依赖组（`extras`） | 额外依赖 |
 |------|-----------|----------------|---------|
-| Windows | [pywifi](https://github.com/baihengaead/pywifi) | PySide6、pyperclip、pywin32、PyInstaller | `requirements_win.txt` |
-| Linux（实验性） | pywifi | PySide6、pyperclip、PyInstaller | `requirements_linux.txt` |
-| macOS | 内置 `wifi_macos.py`（CoreWLAN） | PySide6、pyperclip、pyobjc-core、pyobjc-framework-CoreWLAN、PyInstaller | `requirements_macos.txt` |
+| Windows | [pywifi](https://github.com/baihengaead/pywifi) | `win` | pywifi、pywin32>=306 |
+| Linux（实验性） | pywifi | `linux` | pywifi |
+| macOS | 内置 `wifi_macos.py`（CoreWLAN） | `macos` | pyobjc-core>=10.0、pyobjc-framework-CoreWLAN>=10.0 |
+| 打包构建 | — | `build` | pyinstaller>=6.9.0 |
 
-所有清单均包含公共基础依赖 `requirements.txt`：
-
-```txt
-PySide6>=6.7.2
-pyperclip>=1.9.0
-pyinstaller>=6.9.0
-```
-
-安装示例：
+安装示例（会同时安装 CLI 入口 `wstt`）：
 
 ```bash
 # Windows
-pip install -r requirements_win.txt
+pip install -e ".[win]"
 
-# Linux
-pip install -r requirements_linux.txt
+# Linux（实验性）
+pip install -e ".[linux]"
 
 # macOS
-pip install -r requirements_macos.txt
+pip install -e ".[macos]"
+
+# 仅安装公共 GUI 依赖
+pip install -r requirements.txt
+
+# 需要打包时安装 PyInstaller
+pip install -e ".[build]"
 ```
+
+> PowerShell 中方括号需加引号（如 `".[win]"`），避免被解析为通配符。
 
 ---
 
@@ -92,6 +95,6 @@ macOS 13 起 `airport` 工具已废弃、macOS 15 起被移除，因此项目内
 
 ## 打包分发
 
-`requirements.txt` 包含 `pyinstaller>=6.9.0`，可使用 PyInstaller 将 GUI 或 CLI 打包为独立可执行文件；打包时请注意一并携带 `wlan_sec_test_tool_gui.py` 与（macOS 下）`wifi_macos.py`，并完整保留 `LICENSE` 与合规免责声明。
+通过 `pip install -e ".[build]"` 安装可选的 `build` 依赖组（`pyinstaller>=6.9.0`），即可使用 PyInstaller 将 GUI 或 CLI 打包为独立可执行文件；打包时请注意一并携带 `wlan_sec_test_tool_gui.py` 与（macOS 下）`wifi_macos.py`，并完整保留 `LICENSE` 与合规免责声明。
 
 *最后更新时间：2026-12-28*
