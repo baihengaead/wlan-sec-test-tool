@@ -126,7 +126,6 @@ wifi-crack-tools/
 ├── 📄 pyproject.toml                 # 包元数据、脚本入口与平台可选依赖（v1.3.1）
 ├── 📄 LICENSE                        # MIT 开源协议
 ├── 📄 requirements.txt               # 公共 GUI 依赖（PySide6）
-├── 🎨 wlan_sec_test_tool_gui.py      # 界面代码兼容薄入口
 ├── 🎨 wlan_sec_test_tool_gui.ui      # Qt Designer 界面源文件
 ├── 🐍 wifi_macos.py                  # macOS 后端兼容薄入口
 ├── 📦 wlan_sec_test_tool/            # 核心包
@@ -153,16 +152,16 @@ wifi-crack-tools/
 
 ### 🔁 旧文件去哪了？
 
-旧单体脚本中的业务实现已全部迁移到 `wlan_sec_test_tool/` 包内，旧入口脚本 `wlan_sec_test_tool.py` 与 `wlan_sec_test_tool_cli.py` 已删除，统一使用 `python -m ...` 启动；根目录仅保留两个用于兼容旧导入的薄入口：
+旧单体脚本中的业务实现已全部迁移到 `wlan_sec_test_tool/` 包内，旧入口脚本 `wlan_sec_test_tool.py`、`wlan_sec_test_tool_cli.py` 与旧界面模块 `wlan_sec_test_tool_gui.py` 已删除，统一使用 `python -m ...` 启动；根目录仅保留一个用于兼容旧导入的薄入口 `wifi_macos.py`：
 
 | 旧文件 | 新位置 | 根目录文件现状 |
 |--------|--------|----------------|
 | `wlan_sec_test_tool.py` | `wlan_sec_test_tool/gui/` | 已删除，使用 `python -m wlan_sec_test_tool` |
 | `wlan_sec_test_tool_cli.py` | `wlan_sec_test_tool/cli/` | 已删除，使用 `python -m wlan_sec_test_tool.cli` |
-| `wlan_sec_test_tool_gui.py` | `wlan_sec_test_tool/gui/ui_main_window.py` | 仅重导出 `Ui_MainWindow` |
+| `wlan_sec_test_tool_gui.py` | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，直接导入包内模块 |
 | `wifi_macos.py` | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类 |
 
-两个导入兼容入口建议保留；若确认不再需要旧导入路径，可删除并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
+若确认不再需要 `wifi_macos` 的旧导入路径，可删除该文件并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
 
 ---
 
