@@ -13,6 +13,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from tool import APP_NAME
+from tool.core.errors import WiFiBackendError
 from tool.core.wifi_backend import get_interfaces, load_wifi_api
 from tool.gui.main_window import MainWindow
 from tool.system.mutex import create_instance_lock
@@ -34,7 +35,7 @@ def _interface_count() -> int:
     try:
         api = load_wifi_api(allow_linux=platform.system() == "Linux")
         return len(get_interfaces(api))
-    except Exception:
+    except (WiFiBackendError, OSError):
         return 0
 
 
