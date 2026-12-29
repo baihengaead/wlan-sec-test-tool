@@ -20,7 +20,7 @@
 |------|-----------|----------------|---------|
 | Windows | [pywifi](https://github.com/baihengaead/pywifi) | `win` | pywifi、comtypes>=1.1.14、pywin32>=306 |
 | Linux（实验性） | pywifi | `linux` | pywifi |
-| macOS | 内置 `wifi_macos.py`（CoreWLAN） | `macos` | pyobjc-core>=10.0、pyobjc-framework-CoreWLAN>=10.0 |
+| macOS | 内置 `wlan_sec_test_tool/backend/macos.py`（CoreWLAN，兼容入口 `wifi_macos.py`） | `macos` | pyobjc-core>=10.0、pyobjc-framework-CoreWLAN>=10.0 |
 | 打包构建 | — | `build` | pyinstaller>=6.9.0 |
 
 安装示例（会同时安装 CLI 入口 `wstt`）：
@@ -50,13 +50,14 @@ pip install -e ".[build]"
 
 | 入口 | Windows | Linux | macOS |
 |------|---------|-------|-------|
-| GUI：`wlan_sec_test_tool.py` | ✅ | ✅（实验性） | ✅ |
+| GUI：`wlan_sec_test_tool.py` / `python -m wlan_sec_test_tool` | ✅ | ✅（实验性） | ✅ |
 | CLI：`wlan_sec_test_tool_cli.py` / `wstt` | ✅ | ❌（明确拒绝） | ✅ |
 
-入口选择逻辑（GUI 与 CLI 一致）：
+入口选择逻辑：
 
-- `platform.system() == "Darwin"` → 加载 `wifi_macos.MacOSWiFi` / `MacOSConst` / `MacOSProfile`
-- 其它系统 → 加载 `pywifi` 的 `PyWiFi` / `const` / `Profile`（Linux 同样走该分支）
+- `platform.system() == "Darwin"` → 加载 `wlan_sec_test_tool.backend.macos` 的 `MacOSWiFi` / `MacOSConst` / `MacOSProfile`
+- GUI 在 Windows / Linux → 加载 `pywifi` 的 `PyWiFi` / `const` / `Profile`
+- CLI 在 Windows → 加载 `pywifi`；在 Linux 下明确拒绝运行（保持原有行为）
 
 ---
 
