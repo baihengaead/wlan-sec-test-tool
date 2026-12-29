@@ -1,6 +1,6 @@
 # CLI 使用文档
 
-命令行入口实现于 `wlan_sec_test_tool_cli.py`，刻意保持与 GUI 入口独立，当前支持 **Windows 与 macOS**。
+命令行实现位于 `wlan_sec_test_tool/cli/`（解析器、子命令与入口），根目录 `wlan_sec_test_tool_cli.py` 仅保留兼容薄入口；当前支持 **Windows 与 macOS**。
 
 > ⚠️ 仅限学习研究、授权安全测试或本人拥有并控制的无线网络检查，详见 [合规说明](COMPLIANCE.md)。
 
@@ -12,8 +12,8 @@
 
 | 命令 | 入口 |
 |------|------|
-| `wlan-sec-test-tool-cli` | `wlan_sec_test_tool_cli:main` |
-| `wstt` | `wlan_sec_test_tool_cli:main` |
+| `wlan-sec-test-tool-cli` | `wlan_sec_test_tool.cli.main:main` |
+| `wstt` | `wlan_sec_test_tool.cli.main:main` |
 
 ```bash
 pip install -e .
