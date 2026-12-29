@@ -70,7 +70,7 @@
 
 ### CLI 授权确认参数
 
-`wlan_sec_test_tool_cli.py` 中，`test` 子命令必须显式传入 `--i-am-authorized`：
+`wlan_sec_test_tool/cli/` 中（兼容入口 `wlan_sec_test_tool_cli.py`），`test` 子命令必须显式传入 `--i-am-authorized`：
 
 ```bash
 wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA2PSK --i-am-authorized
@@ -80,13 +80,13 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 - 每次授权测试开始前打印 `SECURITY_NOTICE` 安全测试说明。
 - 密码候选值不会输出到终端，避免敏感信息泄露。
 
-### GUI 免责声明弹窗
+### GUI 免责确认弹窗
 
-`wlan_sec_test_tool.py` 初始化 `WLANSecTestTool` 时：
+`wlan_sec_test_tool/gui/app.py` 启动主窗口时：
 
-- 在日志窗口以蓝色文字输出完整免责声明。
-- 弹出「免责声明」对话框，选择「关闭」将立即退出程序。
-- 选择「确定」后自动在浏览器打开《中华人民共和国刑法》与《中华人民共和国网络安全法》页面。
+- 在日志区输出合规声明提示。
+- 弹出「合规与法律声明」对话框，选择「关闭」将立即退出程序。
+- 选择「我已阅读并同意」后继续进入主界面；程序不会自动打开浏览器，完整声明见本文档。
 
 ---
 
