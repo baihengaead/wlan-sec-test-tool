@@ -43,7 +43,7 @@
 | 分类 | 技术 |
 |------|------|
 | **开发语言** | Python 3.11+（推荐 3.11.9） |
-| **GUI** | PySide6 ≥ 6.7.2、Qt Designer (`.ui`) |
+| **GUI** | PySide6 ≥ 6.7.2（界面布局与样式内置于 `wlan_sec_test_tool/gui/ui_main_window.py`） |
 | **无线后端（Windows / Linux）** | [pywifi](https://github.com/baihengaead/pywifi)、comtypes（Windows）、pywin32（Windows 互斥锁） |
 | **无线后端（macOS）** | 内置 `wlan_sec_test_tool/backend/macos.py`（兼容入口 `wifi_macos.py`）、CoreWLAN、system_profiler、networksetup |
 | **CLI** | argparse（中文帮助）、`wlan-sec-test-tool-cli` / `wstt` 入口 |
@@ -126,7 +126,6 @@ wifi-crack-tools/
 ├── 📄 pyproject.toml                 # 包元数据、脚本入口与平台可选依赖（v1.3.1）
 ├── 📄 LICENSE                        # MIT 开源协议
 ├── 📄 requirements.txt               # 公共 GUI 依赖（PySide6）
-├── 🎨 wlan_sec_test_tool_gui.ui      # Qt Designer 界面源文件
 ├── 🐍 wifi_macos.py                  # macOS 后端兼容薄入口
 ├── 📦 wlan_sec_test_tool/            # 核心包
 │   ├── core/                         # 模型、异常、日志、密码源、后端抽象、测试服务
@@ -159,6 +158,7 @@ wifi-crack-tools/
 | `wlan_sec_test_tool.py` | `wlan_sec_test_tool/gui/` | 已删除，使用 `python -m wlan_sec_test_tool` |
 | `wlan_sec_test_tool_cli.py` | `wlan_sec_test_tool/cli/` | 已删除，使用 `python -m wlan_sec_test_tool.cli` |
 | `wlan_sec_test_tool_gui.py` | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，直接导入包内模块 |
+| `wlan_sec_test_tool_gui.ui` | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，布局与 QSS 样式已内嵌到包内界面模块 |
 | `wifi_macos.py` | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类 |
 
 若确认不再需要 `wifi_macos` 的旧导入路径，可删除该文件并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
