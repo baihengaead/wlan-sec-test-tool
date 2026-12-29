@@ -85,23 +85,17 @@ pip install -e ".[macos]"
 
 ### 🖥️ 2. 启动 GUI
 
-推荐使用包级入口（在项目根目录执行）：
+在项目根目录执行：
 
 ```bash
 python -m wlan_sec_test_tool
-```
-
-兼容旧命令：
-
-```bash
-python wlan_sec_test_tool.py
 ```
 
 ✅ 启动后先阅读并确认合规声明弹窗，再依次「扫描WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
 
 ### ⌨️ 3. 启动 CLI
 
-推荐使用已安装的控制台命令或模块入口：
+使用已安装的控制台命令或模块入口：
 
 ```bash
 wstt interfaces
@@ -110,12 +104,6 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 
 # 未安装时也可直接使用模块入口
 python -m wlan_sec_test_tool.cli interfaces
-```
-
-兼容旧命令：
-
-```bash
-python wlan_sec_test_tool_cli.py
 ```
 
 ⚠️ `test` 子命令必须携带 `--i-am-authorized`，否则拒绝运行。
@@ -138,8 +126,6 @@ wifi-crack-tools/
 ├── 📄 pyproject.toml                 # 包元数据、脚本入口与平台可选依赖（v1.3.1）
 ├── 📄 LICENSE                        # MIT 开源协议
 ├── 📄 requirements.txt               # 公共 GUI 依赖（PySide6）
-├── 🐍 wlan_sec_test_tool.py          # GUI 兼容薄入口
-├── 🐍 wlan_sec_test_tool_cli.py      # CLI 兼容薄入口
 ├── 🎨 wlan_sec_test_tool_gui.py      # 界面代码兼容薄入口
 ├── 🎨 wlan_sec_test_tool_gui.ui      # Qt Designer 界面源文件
 ├── 🐍 wifi_macos.py                  # macOS 后端兼容薄入口
@@ -167,16 +153,16 @@ wifi-crack-tools/
 
 ### 🔁 旧文件去哪了？
 
-旧单体脚本中的业务实现已全部迁移到 `wlan_sec_test_tool/` 包内并删除；根目录保留的 4 个旧文件只是无业务逻辑的兼容薄入口：
+旧单体脚本中的业务实现已全部迁移到 `wlan_sec_test_tool/` 包内，旧入口脚本 `wlan_sec_test_tool.py` 与 `wlan_sec_test_tool_cli.py` 已删除，统一使用 `python -m ...` 启动；根目录仅保留两个用于兼容旧导入的薄入口：
 
 | 旧文件 | 新位置 | 根目录文件现状 |
 |--------|--------|----------------|
-| `wlan_sec_test_tool.py` | `wlan_sec_test_tool/gui/` | 仅调用新 GUI 入口 |
-| `wlan_sec_test_tool_cli.py` | `wlan_sec_test_tool/cli/` | 仅重导出 CLI 接口 |
+| `wlan_sec_test_tool.py` | `wlan_sec_test_tool/gui/` | 已删除，使用 `python -m wlan_sec_test_tool` |
+| `wlan_sec_test_tool_cli.py` | `wlan_sec_test_tool/cli/` | 已删除，使用 `python -m wlan_sec_test_tool.cli` |
 | `wlan_sec_test_tool_gui.py` | `wlan_sec_test_tool/gui/ui_main_window.py` | 仅重导出 `Ui_MainWindow` |
 | `wifi_macos.py` | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类 |
 
-建议保留兼容入口以兼容旧命令与旧文档；若确认不再需要，可删除并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
+两个导入兼容入口建议保留；若确认不再需要旧导入路径，可删除并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
 
 ---
 
