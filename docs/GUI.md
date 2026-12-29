@@ -1,6 +1,6 @@
 # GUI 使用文档
 
-图形界面启动入口为 `python -m wlan_sec_test_tool`，业务实现在 `wlan_sec_test_tool/gui/`；界面布局由 Qt Designer 源文件 `wlan_sec_test_tool_gui.ui` 生成对应代码 `wlan_sec_test_tool/gui/ui_main_window.py`（兼容模块 `wlan_sec_test_tool_gui.py`），窗口标题：`无线网络安全测试工具 v1.3.1 by 白恒aead`。
+图形界面启动入口为 `python -m wlan_sec_test_tool`，业务实现在 `wlan_sec_test_tool/gui/`；界面布局由 Qt Designer 源文件 `wlan_sec_test_tool_gui.ui` 生成对应代码 `wlan_sec_test_tool/gui/ui_main_window.py`，窗口标题：`无线网络安全测试工具 v1.3.1 by 白恒aead`。
 
 > ⚠️ 仅限学习研究、授权安全测试或本人拥有并控制的无线网络检查，详见 [合规说明](COMPLIANCE.md)。
 
