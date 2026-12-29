@@ -70,7 +70,7 @@
 
 ### CLI 授权确认参数
 
-`wlan_sec_test_tool/cli/` 中（兼容入口 `wlan_sec_test_tool_cli.py`），`test` 子命令必须显式传入 `--i-am-authorized`：
+`wlan_sec_test_tool/cli/` 中，`test` 子命令必须显式传入 `--i-am-authorized`：
 
 ```bash
 wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA2PSK --i-am-authorized
