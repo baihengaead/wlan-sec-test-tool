@@ -6,28 +6,28 @@
 
 ## 一、旧代码处理方式
 
-原来的单体脚本已拆分为包内模块，**旧的业务实现已全部迁出并删除**。旧入口脚本 `wlan_sec_test_tool.py` 与 `wlan_sec_test_tool_cli.py` 已删除，统一使用模块入口启动；根目录仅保留两个兼容旧导入的薄入口：
+原来的单体脚本已拆分为包内模块，**旧的业务实现已全部迁出并删除**。旧入口脚本 `wlan_sec_test_tool.py`、`wlan_sec_test_tool_cli.py` 与旧界面模块 `wlan_sec_test_tool_gui.py` 已删除，统一使用模块入口启动；根目录仅保留一个兼容旧导入的薄入口 `wifi_macos.py`：
 
 | 原文件 | 现在的位置 | 根目录文件现状 |
 |--------|-----------|----------------|
 | `wlan_sec_test_tool.py`（GUI 主程序） | `wlan_sec_test_tool/gui/`（`app.py`、`main_window.py`、`controller.py`、`bridge.py`） | 已删除，使用 `python -m wlan_sec_test_tool` |
 | `wlan_sec_test_tool_cli.py`（CLI 主程序） | `wlan_sec_test_tool/cli/`（`parser.py`、`commands.py`、`main.py`、`__main__.py`） | 已删除，使用 `python -m wlan_sec_test_tool.cli` |
-| `wlan_sec_test_tool_gui.py`（生成的界面代码） | `wlan_sec_test_tool/gui/ui_main_window.py` | 仅重导出 `Ui_MainWindow` 的兼容入口 |
+| `wlan_sec_test_tool_gui.py`（生成的界面代码） | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，直接导入包内模块 |
 | `wifi_macos.py`（macOS 后端） | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类的兼容入口 |
 | `wlan_sec_test_tool_gui.ui`（界面设计源文件） | 仍位于根目录，负责生成 `wlan_sec_test_tool/gui/ui_main_window.py` | 保留为唯一的界面设计源文件 |
 
-### 为什么保留两个兼容模块？
+### 为什么保留 `wifi_macos.py`？
 
-- 保持旧第三方代码中的 `import wifi_macos`、`from wlan_sec_test_tool_gui import Ui_MainWindow` 继续有效；
+- 保持旧第三方代码中的 `import wifi_macos` 继续有效；
 - 兼容模块不包含业务逻辑，不会与包内实现产生双份代码漂移；
-- 旧的启动脚本已删除，所有启动方式统一为 `python -m ...` 或安装后的 `wstt` 命令。
+- 旧的启动脚本与界面模块已删除，所有启动方式统一为 `python -m ...` 或安装后的 `wstt` 命令。
 
 ### 如果确定不再需要旧导入路径
 
-可以删除根目录的 2 个兼容模块，同时需要同步修改：
+可以删除根目录的 `wifi_macos.py`，同时需要同步修改：
 
-1. `pyproject.toml` 中的 `py-modules`（移除 `wifi_macos`、`wlan_sec_test_tool_gui`）；
-2. `README.md` 与 `docs/` 中关于兼容模块的说明；
+1. `pyproject.toml` 中的 `py-modules`（移除 `wifi_macos`）；
+2. `README.md` 与 `docs/` 中关于 `wifi_macos.py` 兼容入口的说明；
 3. 任何依赖旧导入路径的外部脚本或打包脚本。
 
 建议保留到不再有旧导入用法依赖为止。
