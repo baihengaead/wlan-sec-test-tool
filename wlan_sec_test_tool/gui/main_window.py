@@ -179,7 +179,7 @@ class MainWindow(QMainWindow):
         for index, name in enumerate(names):
             self.ui.cbo_wnic.addItem(str(name), index)
         self._has_interfaces = bool(names)
-        self.ui.statusBar().showMessage(f"已找到 {len(names)} 个无线网卡")
+        self.statusBar().showMessage(f"已找到 {len(names)} 个无线网卡")
 
     def _on_password_changed(self, name: str, path: str) -> None:
         """更新密码本显示信息。
@@ -190,7 +190,7 @@ class MainWindow(QMainWindow):
         """
         self.ui.lbl_using_pwd_file.setText(f"正在使用密码本：{name}")
         self.ui.lbl_using_pwd_file.setToolTip(path)
-        self.ui.statusBar().showMessage(f"当前密码本：{name}")
+        self.statusBar().showMessage(f"当前密码本：{name}")
 
     def _on_scan_finished(self, ssids: list[str]) -> None:
         """将扫描结果写入 WiFi 下拉列表。
@@ -203,7 +203,7 @@ class MainWindow(QMainWindow):
         if ssids:
             self.ui.cbo_wifi_name.addItems([str(ssid) for ssid in ssids])
         self.ui.cbo_wifi_name.setCurrentIndex(0)
-        self.ui.statusBar().showMessage(f"扫描完成，发现 {len(ssids)} 个 WiFi")
+        self.statusBar().showMessage(f"扫描完成，发现 {len(ssids)} 个 WiFi")
 
     def _apply_state(self, state: str) -> None:
         """根据状态机更新控件可用性与状态徽章。
@@ -255,7 +255,7 @@ class MainWindow(QMainWindow):
                 self._status_timer.start()
         else:
             self._status_timer.stop()
-        self.ui.statusBar().showMessage(status_text)
+        self.statusBar().showMessage(status_text)
 
     def _set_badge(self, state: str, text: str) -> None:
         """更新状态徽章文本与动态属性样式。
@@ -361,7 +361,7 @@ class MainWindow(QMainWindow):
         参数：
             outcome: 测试结果标识。
         """
-        self.ui.statusBar().showMessage(f"测试已结束（{outcome}）")
+        self.statusBar().showMessage(f"测试已结束（{outcome}）")
 
     def _show_message(self, icon: QMessageBox.Icon, title: str, message: str) -> None:
         """显示置顶消息框。
