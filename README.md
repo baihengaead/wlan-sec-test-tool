@@ -8,7 +8,7 @@
 ![Version](https://img.shields.io/badge/Version-1.3.1-orange)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 
-**基于 Python + PySide6 的跨平台无线网络安全测试工具**
+**基于 Python + PySide6 的跨平台无线网络安全测试工具（规范包结构 + 薄入口）**
 
 [快速开始](#-快速开始) • [CLI 使用](#-cli-使用) • [GUI 使用](#-gui-使用) • [合规与法律声明](#-合规与法律声明) • [详细文档](#-详细文档)
 
@@ -45,7 +45,7 @@
 | **开发语言** | Python 3.11+（推荐 3.11.9） |
 | **GUI** | PySide6 ≥ 6.7.2、Qt Designer (`.ui`) |
 | **无线后端（Windows / Linux）** | [pywifi](https://github.com/baihengaead/pywifi)、comtypes（Windows）、pywin32（Windows 互斥锁） |
-| **无线后端（macOS）** | 内置 `wifi_macos.py`、CoreWLAN、system_profiler、networksetup |
+| **无线后端（macOS）** | 内置 `wlan_sec_test_tool/backend/macos.py`（兼容入口 `wifi_macos.py`）、CoreWLAN、system_profiler、networksetup |
 | **CLI** | argparse（中文帮助）、`wlan-sec-test-tool-cli` / `wstt` 入口 |
 | **依赖与打包** | pyobjc-framework-CoreWLAN、PyInstaller ≥ 6.9.0（`build` 可选依赖） |
 | **许可证** | MIT License |
@@ -89,7 +89,13 @@ pip install -e ".[macos]"
 python wlan_sec_test_tool.py
 ```
 
-✅ 启动后先阅读并确认免责声明弹窗，再依次「扫描 WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
+✅ 启动后先阅读并确认合规声明弹窗，再依次「扫描WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
+
+也可使用包级入口：
+
+```bash
+python -m wlan_sec_test_tool
+```
 
 ### ⌨️ 3. 启动 CLI
 
@@ -116,14 +122,23 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 ```
 wifi-crack-tools/
 ├── 📄 README.md                      # 项目说明（本文件）
-├── 📄 pyproject.toml                 # CLI 入口、包元数据与平台可选依赖（v1.3.1）
+├── 📄 pyproject.toml                 # 包元数据、脚本入口与平台可选依赖（v1.3.1）
 ├── 📄 LICENSE                        # MIT 开源协议
 ├── 📄 requirements.txt               # 公共 GUI 依赖（PySide6）
-├── 🐍 wlan_sec_test_tool.py          # GUI 主程序入口
-├── 🐍 wlan_sec_test_tool_cli.py      # CLI 主程序入口（中文帮助 / 授权确认）
-├── 🎨 wlan_sec_test_tool_gui.py      # Qt Designer 生成的界面代码
+├── 🐍 wlan_sec_test_tool.py          # GUI 兼容薄入口
+├── 🐍 wlan_sec_test_tool_cli.py      # CLI 兼容薄入口
+├── 🎨 wlan_sec_test_tool_gui.py      # 界面代码兼容薄入口
 ├── 🎨 wlan_sec_test_tool_gui.ui      # Qt Designer 界面源文件
-├── 🐍 wifi_macos.py                  # macOS WiFi 后端（CoreWLAN）
+├── 🐍 wifi_macos.py                  # macOS 后端兼容薄入口
+├── 📦 wlan_sec_test_tool/            # 核心包
+│   ├── core/                         # 模型、异常、日志、密码源、后端抽象、测试服务
+│   ├── config/                       # 路径与 settings.json 存储
+│   ├── backend/                      # macOS 后端实现
+│   ├── cli/                          # CLI 解析器、子命令与入口
+│   ├── gui/                          # 界面代码、信号桥、控制器、主窗口与启动流程
+│   ├── system/                       # 跨平台单实例锁
+│   └── __main__.py                   # python -m wlan_sec_test_tool 入口
+├── 🧪 tests/                         # 标准库 unittest 单元测试
 └── 📂 docs/                          # 详细文档
     ├── COMPLIANCE.md                 # 免责声明、公告与法律法规
     ├── CLI.md                        # CLI 命令与参数详解
@@ -217,7 +232,7 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 ### 代码内置的合规约束
 
 - **CLI 强制授权**：执行 `test` 必须显式传入 `--i-am-authorized`，未提供时直接拒绝运行；每次测试前打印安全测试说明，且密码候选值不会输出到终端。
-- **GUI 免责确认**：启动时在日志区输出免责声明并弹出确认对话框，同时打开《刑法》与《网络安全法》页面；选择「关闭」即退出程序。
+- **GUI 免责确认**：启动时在日志区输出合规声明并弹出确认对话框；选择「关闭」即退出程序，选择「我已阅读并同意」后继续使用。
 
 📖 完整版（含公告原文与维护者落款）：[docs/COMPLIANCE.md](docs/COMPLIANCE.md)
 
