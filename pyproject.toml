@@ -29,4 +29,4 @@ packages = [
     "wlan_sec_test_tool.gui",
     "wlan_sec_test_tool.system",
 ]
-py-modules = ["wifi_macos", "wlan_sec_test_tool_gui"]
+py-modules = ["wifi_macos"]
