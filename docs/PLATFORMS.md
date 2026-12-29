@@ -50,8 +50,8 @@ pip install -e ".[build]"
 
 | 入口 | Windows | Linux | macOS |
 |------|---------|-------|-------|
-| GUI：`python -m wlan_sec_test_tool` / `python wlan_sec_test_tool.py` | ✅ | ✅（实验性） | ✅ |
-| CLI：`wstt` / `python -m wlan_sec_test_tool.cli` / `python wlan_sec_test_tool_cli.py` | ✅ | ❌（明确拒绝） | ✅ |
+| GUI：`python -m wlan_sec_test_tool` | ✅ | ✅（实验性） | ✅ |
+| CLI：`wstt` / `python -m wlan_sec_test_tool.cli` | ✅ | ❌（明确拒绝） | ✅ |
 
 入口选择逻辑：
 
