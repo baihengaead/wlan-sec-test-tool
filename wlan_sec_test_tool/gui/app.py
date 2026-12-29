@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 文件说明：GUI 启动入口模块。
-核心功能：创建 QApplication，处理单实例锁、合规声明确认、窗口生命周期与配置保存。
+核心功能：创建 QApplication，处理单实例锁、合规声明输出、窗口生命周期与配置保存。
 创建人：白恒aead
 """
 from __future__ import annotations
@@ -20,10 +20,9 @@ from wlan_sec_test_tool.system.mutex import create_instance_lock
 INSTANCE_RUNNING_MESSAGE = (
     "应用程序的另一个实例已经在运行。\n(p.s.你当前的设备只有一个网卡，不支持多开！)"
 )
-COMPLIANCE_TEXT = """本工具仅限用于学习研究、授权安全测试或你本人拥有并控制的无线网络检查。
-严禁用于未授权网络访问、密码猜测、非法渗透测试、牟利、破坏或任何违反法律法规的行为。
-
-继续使用即表示你已阅读并同意相关合规声明，并自行承担全部责任。"""
+COMPLIANCE_NOTICE = (
+    "合规声明：本工具仅限用于学习研究、授权安全测试或你本人拥有并控制的无线网络检查。\n"
+)
 
 
 def _interface_count() -> int:
@@ -39,35 +38,13 @@ def _interface_count() -> int:
         return 0
 
 
-def confirm_compliance(parent: MainWindow) -> bool:
-    """展示合规声明确认对话框。
+def _log_compliance_notice(window: MainWindow) -> None:
+    """在主窗口日志区输出合规声明。
 
     参数：
-        parent: 主窗口对象。
-    返回：
-        用户同意返回 True，关闭或取消返回 False。
+        window: 主窗口对象。
     """
-    parent.logger.log(
-        "合规声明：本工具仅限用于学习研究、授权安全测试或你本人拥有并控制的无线网络检查。\n",
-        "black",
-    )
-    box = QMessageBox(parent)
-    box.setWindowTitle("合规与法律声明")
-    box.setIcon(QMessageBox.Icon.Information)
-    box.setText(COMPLIANCE_TEXT)
-    box.setStandardButtons(QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel)
-    ok_button = box.button(QMessageBox.StandardButton.Ok)
-    cancel_button = box.button(QMessageBox.StandardButton.Cancel)
-    if ok_button is not None:
-        ok_button.setText("我已阅读并同意")
-    if cancel_button is not None:
-        cancel_button.setText("关闭")
-    box.setDefaultButton(QMessageBox.StandardButton.Cancel)
-    box.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
-    if box.exec() == QMessageBox.StandardButton.Ok:
-        return True
-    parent.logger.log("用户未同意合规声明，程序退出。\n", "orange")
-    return False
+    window.logger.log(COMPLIANCE_NOTICE, "black")
 
 
 def _show_instance_running_message() -> None:
@@ -105,8 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     window: MainWindow | None = None
     try:
         window = MainWindow()
-        if not confirm_compliance(window):
-            return 0
+        _log_compliance_notice(window)
         window.show()
         QTimer.singleShot(0, window.start_hardware)
         exit_code = app.exec()
@@ -117,4 +93,4 @@ def main(argv: list[str] | None = None) -> int:
             lock.release()
 
 
-__all__ = ["COMPLIANCE_TEXT", "INSTANCE_RUNNING_MESSAGE", "confirm_compliance", "main"]
+__all__ = ["COMPLIANCE_NOTICE", "INSTANCE_RUNNING_MESSAGE", "main"]

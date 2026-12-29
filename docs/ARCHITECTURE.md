@@ -73,7 +73,7 @@ wlan_sec_test_tool/
 │   ├── bridge.py               # GuiBridge 静态信号桥
 │   ├── controller.py           # WiFiController 业务调度
 │   ├── main_window.py          # MainWindow 界面状态机与日志渲染
-│   └── app.py                  # 启动流程、合规确认与单实例锁
+│   └── app.py                  # 启动流程、合规声明输出与单实例锁
 └── system/
     └── mutex.py                # Windows 互斥量 / POSIX 文件锁
 ```

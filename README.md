@@ -91,7 +91,7 @@ pip install -e ".[macos]"
 python -m wlan_sec_test_tool
 ```
 
-✅ 启动后先阅读并确认合规声明弹窗，再依次「扫描WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
+✅ 启动后日志区会输出合规声明，再依次「扫描WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
 
 ### ⌨️ 3. 启动 CLI
 
@@ -245,7 +245,7 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 ### 代码内置的合规约束
 
 - **CLI 强制授权**：执行 `test` 必须显式传入 `--i-am-authorized`，未提供时直接拒绝运行；每次测试前打印安全测试说明，且密码候选值不会输出到终端。
-- **GUI 免责确认**：启动时在日志区输出合规声明并弹出确认对话框；选择「关闭」即退出程序，选择「我已阅读并同意」后继续使用。
+- **GUI 合规提示**：启动时在日志区输出合规声明，不弹出确认对话框，直接进入主界面。
 
 📖 完整版（含公告原文与维护者落款）：[docs/COMPLIANCE.md](docs/COMPLIANCE.md)
 
@@ -284,7 +284,7 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | 重构后的包结构、新旧文件对应、推荐入口、模块导入与二次开发说明 |
 | [COMPLIANCE.md](docs/COMPLIANCE.md) | 免责声明、重要公告、合规场景、法律法规与举报方式 |
 | [CLI.md](docs/CLI.md) | 命令行安装、子命令、参数、示例与退出码 |
-| [GUI.md](docs/GUI.md) | 图形界面操作、多开并发、内置合规弹窗 |
+| [GUI.md](docs/GUI.md) | 图形界面操作、多开并发、内置合规提示 |
 | [FILE_FORMATS.md](docs/FILE_FORMATS.md) | 密码本、JSON 字典、配置与日志格式 |
 | [PLATFORMS.md](docs/PLATFORMS.md) | 系统要求、依赖矩阵、平台后端与打包 |
 | [FAQ.md](docs/FAQ.md) | 常见问题与故障排查 |
