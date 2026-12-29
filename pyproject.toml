@@ -16,8 +16,17 @@ macos = ["pyobjc-core>=10.0", "pyobjc-framework-CoreWLAN>=10.0"]
 build = ["pyinstaller>=6.9.0"]
 
 [project.scripts]
-wlan-sec-test-tool-cli = "wlan_sec_test_tool_cli:main"
-wstt = "wlan_sec_test_tool_cli:main"
+wlan-sec-test-tool-cli = "wlan_sec_test_tool.cli.main:main"
+wstt = "wlan_sec_test_tool.cli.main:main"
 
 [tool.setuptools]
-py-modules = ["wlan_sec_test_tool_cli", "wifi_macos"]
+packages = [
+    "wlan_sec_test_tool",
+    "wlan_sec_test_tool.core",
+    "wlan_sec_test_tool.config",
+    "wlan_sec_test_tool.backend",
+    "wlan_sec_test_tool.cli",
+    "wlan_sec_test_tool.gui",
+    "wlan_sec_test_tool.system",
+]
+py-modules = ["wifi_macos", "wlan_sec_test_tool_cli", "wlan_sec_test_tool_gui"]
