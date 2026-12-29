@@ -53,11 +53,11 @@ wstt test --ssid "你的WiFi名称" --password-file "C:\Users\you\passwords.txt"
 
 ## 10. Linux 下无法使用 CLI
 
-CLI 当前仅支持 Windows 与 macOS，Linux 下请使用 GUI 入口（`python wlan_sec_test_tool.py`），详见 [平台支持与依赖说明](PLATFORMS.md#入口支持情况)。
+CLI 当前仅支持 Windows 与 macOS，Linux 下请使用 GUI 入口（`python wlan_sec_test_tool.py` 或 `python -m wlan_sec_test_tool`），详见 [平台支持与依赖说明](PLATFORMS.md#入口支持情况)。
 
 ## 11. 关于 macOS 的 airport 命令
 
-macOS 14 起 `airport` 已废弃、macOS 15 起移除，项目已改用内置 `wifi_macos.py`（CoreWLAN 主动扫描 + `system_profiler` 备用 + `networksetup` 连接），无需 pywifi。建议执行 `pip install -e ".[macos]"` 安装 `pyobjc-framework-CoreWLAN` 以获得更完整的扫描结果。
+macOS 14 起 `airport` 已废弃、macOS 15 起移除，项目已改用内置 `wlan_sec_test_tool/backend/macos.py`（兼容入口 `wifi_macos.py`，CoreWLAN 主动扫描 + `system_profiler` 备用 + `networksetup` 连接），无需 pywifi。建议执行 `pip install -e ".[macos]"` 安装 `pyobjc-framework-CoreWLAN` 以获得更完整的扫描结果。
 
 ## 12. 配置未保存
 
