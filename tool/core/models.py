@@ -36,7 +36,7 @@ class AppSettings:
     属性：
         scan_time: 扫描 WiFi 的等待时间，单位秒。
         connect_time: 每次连接尝试的等待时间，单位秒。
-        pwd_txt_path: 文本密码本路径，支持相对当前工作目录的路径。
+        pwd_txt_path: 文本密码本路径，支持相对项目根目录的路径。
     """
 
     scan_time: float = DEFAULT_SCAN_TIME

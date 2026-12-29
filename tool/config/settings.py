@@ -20,7 +20,7 @@ class ProjectPaths:
     """项目运行期目录与文件路径集合。
 
     属性：
-        root: 项目工作目录，默认取当前工作目录。
+        root: 项目根目录，默认自动识别为包含 pyproject.toml 的项目根目录。
         config_dir: 配置目录。
         log_dir: 日志目录。
         dict_dir: 密码字典目录。
@@ -61,6 +61,38 @@ class ProjectPaths:
     def from_cwd(cls) -> "ProjectPaths":
         """基于当前工作目录构建路径集合。"""
         return cls.from_root(Path.cwd())
+
+    @classmethod
+    def discover(cls, start: Path | str | None = None) -> "ProjectPaths":
+        """自动识别项目根目录并构建路径集合。
+
+        优先使用当前工作目录（或指定目录）作为项目根；若当前目录不是项目根目录
+        （例如 IDE 工作目录被设置为包目录），则回退到包含 pyproject.toml 的源码根目录，
+        避免日志与配置被写入包目录内部。
+
+        参数：
+            start: 起始目录，默认取当前工作目录。
+        返回：
+            路径集合对象。
+        """
+        cwd = Path(start).resolve() if start is not None else Path.cwd().resolve()
+        if cls._is_project_root(cwd):
+            return cls.from_root(cwd)
+        package_root = Path(__file__).resolve().parents[2]
+        if cls._is_project_root(package_root):
+            return cls.from_root(package_root)
+        return cls.from_root(cwd)
+
+    @staticmethod
+    def _is_project_root(path: Path) -> bool:
+        """判断目录是否为项目根目录。
+
+        参数：
+            path: 待判断目录。
+        返回：
+            同时存在 pyproject.toml 与 tool 包目录时返回 True。
+        """
+        return (path / "pyproject.toml").is_file() and (path / "tool").is_dir()
 
     def ensure_dirs(self) -> None:
         """确保 config、log、dict 目录存在。"""

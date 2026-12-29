@@ -46,7 +46,7 @@ class MainWindow(QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
 
-        self.paths = ProjectPaths.from_cwd()
+        self.paths = ProjectPaths.discover()
         self.paths.ensure_dirs()
         self.logger = AppLogger(self.paths.log_dir)
         self._pending_warnings: list[str] = []

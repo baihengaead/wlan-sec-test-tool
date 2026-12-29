@@ -144,6 +144,22 @@ class SettingsTests(unittest.TestCase):
         absolute = Path(tempfile.gettempdir()) / "x.txt"
         self.assertEqual(paths.resolve_password_file(str(absolute)), absolute)
 
+    def test_discover_prefers_cwd_project_root(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            (root / "pyproject.toml").write_text("[project]\n", encoding="utf-8")
+            (root / "tool").mkdir()
+            paths = ProjectPaths.discover(root)
+            self.assertEqual(paths.root, root.resolve())
+            self.assertEqual(paths.log_dir, root.resolve() / "log")
+
+    def test_discover_falls_back_to_source_project_root(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            paths = ProjectPaths.discover(temp_dir)
+            self.assertTrue((paths.root / "pyproject.toml").is_file())
+            self.assertTrue((paths.root / "tool").is_dir())
+            self.assertEqual(paths.log_dir, paths.root / "log")
+
 
 class PasswordTests(unittest.TestCase):
     """密码本与字典加载测试。"""
