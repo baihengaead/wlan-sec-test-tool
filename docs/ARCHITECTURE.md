@@ -14,7 +14,7 @@
 | `wlan_sec_test_tool_cli.py`（CLI 主程序） | `wlan_sec_test_tool/cli/`（`parser.py`、`commands.py`、`main.py`、`__main__.py`） | 已删除，使用 `python -m wlan_sec_test_tool.cli` |
 | `wlan_sec_test_tool_gui.py`（生成的界面代码） | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，直接导入包内模块 |
 | `wifi_macos.py`（macOS 后端） | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类的兼容入口 |
-| `wlan_sec_test_tool_gui.ui`（界面设计源文件） | 仍位于根目录，负责生成 `wlan_sec_test_tool/gui/ui_main_window.py` | 保留为唯一的界面设计源文件 |
+| `wlan_sec_test_tool_gui.ui`（界面设计源文件） | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，布局与 QSS 样式已内嵌到包内界面模块 |
 
 ### 为什么保留 `wifi_macos.py`？
 
@@ -41,7 +41,6 @@
 | 启动 GUI | `python -m wlan_sec_test_tool` |
 | 启动 CLI | `wstt ...` / `python -m wlan_sec_test_tool.cli ...` |
 | 运行测试 | `python -m unittest discover -s tests` |
-| 重新生成界面代码 | `pyside6-uic wlan_sec_test_tool_gui.ui -o wlan_sec_test_tool/gui/ui_main_window.py` |
 
 > 使用 `python -m ...` 方式前，请在项目根目录执行，或先执行 `pip install -e .`（Windows 使用 `pip install -e ".[win]"`）。
 
@@ -70,7 +69,7 @@ wlan_sec_test_tool/
 │   ├── commands.py             # interfaces / scan / test / shell 子命令
 │   └── main.py                 # CLI 入口与顶层错误映射
 ├── gui/
-│   ├── ui_main_window.py       # 由 .ui 生成
+│   ├── ui_main_window.py       # 界面布局、控件与 QSS 样式
 │   ├── bridge.py               # GuiBridge 静态信号桥
 │   ├── controller.py           # WiFiController 业务调度
 │   ├── main_window.py          # MainWindow 界面状态机与日志渲染
@@ -99,12 +98,8 @@ wlan_sec_test_tool/
 
 ## 五、GUI 开发说明
 
-- 界面视觉与布局统一维护在根目录 `wlan_sec_test_tool_gui.ui` 中（包含 QSS），修改 `.ui` 后执行：
-
-  ```bash
-  pyside6-uic wlan_sec_test_tool_gui.ui -o wlan_sec_test_tool/gui/ui_main_window.py
-  ```
-
+- 界面布局、控件定义与 QSS 样式统一维护在 `wlan_sec_test_tool/gui/ui_main_window.py` 中，不再依赖 `.ui` 文件或 `pyside6-uic`，直接编辑该文件即可调整界面；
+- 界面交互逻辑、状态机与日志渲染位于 `wlan_sec_test_tool/gui/main_window.py`；
 - `MainWindow` 只负责界面状态机、状态徽章与日志渲染，不直接执行阻塞操作；
 - `WiFiController` 在后台 `daemon` 线程中执行扫描与测试，通过 `GuiBridge` 的静态信号与主线程通信；
 - 界面控件 `objectName` 保持不变：`cbo_wifi_name`、`cbo_security_type`、`cbo_wnic`、`dbl_scan_time`、`dbl_connect_time`、`btn_change_pwd_file`、`btn_refresh_wifi`、`btn_start`、`btn_pause_or_resume`、`btn_stop`、`txt_log_msg_info`、`lbl_using_pwd_file`，新增 `lbl_status`、`btn_clear_log`、`pwdCard`、`actionBar`、`statusBar`。
