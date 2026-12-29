@@ -63,25 +63,19 @@ class ProjectPaths:
         return cls.from_root(Path.cwd())
 
     @classmethod
-    def discover(cls, start: Path | str | None = None) -> "ProjectPaths":
+    def discover(cls) -> "ProjectPaths":
         """自动识别项目根目录并构建路径集合。
 
-        优先使用当前工作目录（或指定目录）作为项目根；若当前目录不是项目根目录
-        （例如 IDE 工作目录被设置为包目录），则回退到包含 pyproject.toml 的源码根目录，
-        避免日志与配置被写入包目录内部。
+        源码运行时始终以包含 pyproject.toml 与 tool 包的源码根目录为准，
+        不受当前工作目录（例如 IDE 工作目录）影响；仅当以非源码方式安装运行时回退到当前工作目录。
 
-        参数：
-            start: 起始目录，默认取当前工作目录。
         返回：
             路径集合对象。
         """
-        cwd = Path(start).resolve() if start is not None else Path.cwd().resolve()
-        if cls._is_project_root(cwd):
-            return cls.from_root(cwd)
         package_root = Path(__file__).resolve().parents[2]
         if cls._is_project_root(package_root):
             return cls.from_root(package_root)
-        return cls.from_root(cwd)
+        return cls.from_root(Path.cwd())
 
     @staticmethod
     def _is_project_root(path: Path) -> bool:

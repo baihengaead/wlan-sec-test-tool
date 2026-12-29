@@ -18,8 +18,15 @@ from tool.cli.parser import (
     SECURITY_NOTICE,
     SHELL_HELP,
 )
+from tool.config.settings import ProjectPaths
 from tool.core.errors import AuthorizationError, TestingError
-from tool.core.models import TestEvent, TestEventType, TestOutcome
+from tool.core.models import (
+    DEFAULT_DICT_FILE,
+    DEFAULT_PASSWORD_FILE,
+    TestEvent,
+    TestEventType,
+    TestOutcome,
+)
 from tool.core.passwords import iter_password_candidates
 from tool.core.tester import ConnectionTester, TestControl
 from tool.core.wifi_backend import (
@@ -186,9 +193,16 @@ def cmd_test(args: argparse.Namespace) -> int:
         on_event,
         require_disconnected=False,
     )
+    paths = ProjectPaths.discover()
+    dict_path = Path(args.dict_file)
+    if args.dict_file == DEFAULT_DICT_FILE:
+        dict_path = paths.pwd_dict_file
+    password_path = Path(args.password_file)
+    if args.password_file == DEFAULT_PASSWORD_FILE:
+        password_path = paths.root / DEFAULT_PASSWORD_FILE
     candidates = iter_password_candidates(
-        Path(args.dict_file),
-        Path(args.password_file),
+        dict_path,
+        password_path,
         args.ssid,
     )
     limited = _limited_candidates(candidates, args.max_attempts, limit_state)
