@@ -85,35 +85,48 @@ pip install -e ".[macos]"
 
 ### 🖥️ 2. 启动 GUI
 
+推荐使用包级入口（在项目根目录执行）：
+
+```bash
+python -m wlan_sec_test_tool
+```
+
+兼容旧命令：
+
 ```bash
 python wlan_sec_test_tool.py
 ```
 
 ✅ 启动后先阅读并确认合规声明弹窗，再依次「扫描WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
 
-也可使用包级入口：
-
-```bash
-python -m wlan_sec_test_tool
-```
-
 ### ⌨️ 3. 启动 CLI
 
-```bash
-python wlan_sec_test_tool_cli.py
-```
-
-安装后也可使用短命令：
+推荐使用已安装的控制台命令或模块入口：
 
 ```bash
 wstt interfaces
 wstt scan --iface-index 0
 wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA2PSK --i-am-authorized
+
+# 未安装时也可直接使用模块入口
+python -m wlan_sec_test_tool.cli interfaces
+```
+
+兼容旧命令：
+
+```bash
+python wlan_sec_test_tool_cli.py
 ```
 
 ⚠️ `test` 子命令必须携带 `--i-am-authorized`，否则拒绝运行。
 
-📖 详细说明：[CLI 使用文档](docs/CLI.md) | [GUI 使用文档](docs/GUI.md) | [平台与依赖说明](docs/PLATFORMS.md)
+### 🧪 4. 运行测试
+
+```bash
+python -m unittest discover -s tests
+```
+
+📖 详细说明：[工程结构与使用说明](docs/ARCHITECTURE.md) | [CLI 使用文档](docs/CLI.md) | [GUI 使用文档](docs/GUI.md) | [平台与依赖说明](docs/PLATFORMS.md)
 
 ---
 
@@ -133,13 +146,15 @@ wifi-crack-tools/
 ├── 📦 wlan_sec_test_tool/            # 核心包
 │   ├── core/                         # 模型、异常、日志、密码源、后端抽象、测试服务
 │   ├── config/                       # 路径与 settings.json 存储
-│   ├── backend/                      # macOS 后端实现
-│   ├── cli/                          # CLI 解析器、子命令与入口
+│   ├── backend/                      # macOS 后端实现（macos.py）
+│   ├── cli/                          # CLI 解析器、子命令、入口与 __main__.py
 │   ├── gui/                          # 界面代码、信号桥、控制器、主窗口与启动流程
 │   ├── system/                       # 跨平台单实例锁
+│   ├── __init__.py                   # 版本号与公共常量
 │   └── __main__.py                   # python -m wlan_sec_test_tool 入口
 ├── 🧪 tests/                         # 标准库 unittest 单元测试
 └── 📂 docs/                          # 详细文档
+    ├── ARCHITECTURE.md               # 工程结构、新旧文件对应与二次开发说明
     ├── COMPLIANCE.md                 # 免责声明、公告与法律法规
     ├── CLI.md                        # CLI 命令与参数详解
     ├── GUI.md                        # GUI 使用说明
@@ -149,6 +164,19 @@ wifi-crack-tools/
 ```
 
 > 运行时会自动生成 `/config`、`/dict`、`/log` 目录，详见 [文件格式说明](docs/FILE_FORMATS.md)。
+
+### 🔁 旧文件去哪了？
+
+旧单体脚本中的业务实现已全部迁移到 `wlan_sec_test_tool/` 包内并删除；根目录保留的 4 个旧文件只是无业务逻辑的兼容薄入口：
+
+| 旧文件 | 新位置 | 根目录文件现状 |
+|--------|--------|----------------|
+| `wlan_sec_test_tool.py` | `wlan_sec_test_tool/gui/` | 仅调用新 GUI 入口 |
+| `wlan_sec_test_tool_cli.py` | `wlan_sec_test_tool/cli/` | 仅重导出 CLI 接口 |
+| `wlan_sec_test_tool_gui.py` | `wlan_sec_test_tool/gui/ui_main_window.py` | 仅重导出 `Ui_MainWindow` |
+| `wifi_macos.py` | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类 |
+
+建议保留兼容入口以兼容旧命令与旧文档；若确认不再需要，可删除并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
 
 ---
 
@@ -173,8 +201,8 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 
 ## 🖥️ GUI 使用
 
-1. **调优延时**：先测试本机无线网卡扫描与连接的最佳延时，再设置「扫描时间(s)」与「连接间隔(s)」
-2. **扫描 WiFi**：点击「扫描 WiFi」，选择目标网络与安全类型
+1. **调优延时**：先测试本机无线网卡扫描与连接的最佳延时，再设置「扫描时间」与「连接间隔」
+2. **扫描WiFi**：点击「扫描WiFi」，选择目标网络与安全类型
 3. **选择密码本**：点击「更换密码本」选择 `.txt` 文件（默认 `./passwords.txt`）
 4. **开始测试**：点击「开始」，过程中可随时「暂停」或「停止」
 5. **多开并发**：多网卡设备可开启多个实例并发测试；单网卡设备通过互斥锁限制单实例运行
@@ -268,6 +296,7 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 
 | 文档 | 内容 |
 |------|------|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | 重构后的包结构、新旧文件对应、推荐入口、模块导入与二次开发说明 |
 | [COMPLIANCE.md](docs/COMPLIANCE.md) | 免责声明、重要公告、合规场景、法律法规与举报方式 |
 | [CLI.md](docs/CLI.md) | 命令行安装、子命令、参数、示例与退出码 |
 | [GUI.md](docs/GUI.md) | 图形界面操作、多开并发、内置合规弹窗 |
