@@ -8,9 +8,19 @@
 
 ## 启动
 
+推荐使用包级入口：
+
+```bash
+python -m wlan_sec_test_tool
+```
+
+兼容旧命令：
+
 ```bash
 python wlan_sec_test_tool.py
 ```
+
+> 界面实现位于 `wlan_sec_test_tool/gui/`：`app.py` 负责启动与单实例锁，`main_window.py` 负责界面状态机与日志渲染，`controller.py` 负责业务调度，`bridge.py` 负责跨线程信号，`ui_main_window.py` 由根目录 `.ui` 生成。详见 [工程结构与使用说明](ARCHITECTURE.md)。
 
 启动后会自动完成：
 
