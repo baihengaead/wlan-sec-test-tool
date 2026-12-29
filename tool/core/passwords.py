@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 from typing import Iterator
 
-from wlan_sec_test_tool.core.errors import PasswordSourceError
+from tool.core.errors import PasswordSourceError
 
 MAX_JSON_DICT_BYTES = 20 * 1024 * 1024
 

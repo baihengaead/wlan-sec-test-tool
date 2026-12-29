@@ -4,7 +4,7 @@
 核心功能：导出 macOS 无线后端公开接口。
 创建人：白恒aead
 """
-from wlan_sec_test_tool.backend.macos import (
+from tool.backend.macos import (
     HAS_COREWLAN,
     MacOSConst,
     MacOSProfile,

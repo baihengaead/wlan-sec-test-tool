@@ -4,7 +4,7 @@
 核心功能：聚合导出核心模型、异常与日志接口，避免导入 GUI 等重型依赖。
 创建人：白恒aead
 """
-from wlan_sec_test_tool.core.errors import (
+from tool.core.errors import (
     AuthorizationError,
     ConfigError,
     PasswordSourceError,
@@ -12,8 +12,8 @@ from wlan_sec_test_tool.core.errors import (
     ToolError,
     WiFiBackendError,
 )
-from wlan_sec_test_tool.core.logger import AppLogger
-from wlan_sec_test_tool.core.models import (
+from tool.core.logger import AppLogger
+from tool.core.models import (
     AppSettings,
     DEFAULT_CONNECT_TIME,
     DEFAULT_DICT_FILE,

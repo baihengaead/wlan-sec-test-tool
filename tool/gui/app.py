@@ -12,10 +12,10 @@ import sys
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from wlan_sec_test_tool import APP_NAME
-from wlan_sec_test_tool.core.wifi_backend import get_interfaces, load_wifi_api
-from wlan_sec_test_tool.gui.main_window import MainWindow
-from wlan_sec_test_tool.system.mutex import create_instance_lock
+from tool import APP_NAME
+from tool.core.wifi_backend import get_interfaces, load_wifi_api
+from tool.gui.main_window import MainWindow
+from tool.system.mutex import create_instance_lock
 
 INSTANCE_RUNNING_MESSAGE = (
     "应用程序的另一个实例已经在运行。\n(p.s.你当前的设备只有一个网卡，不支持多开！)"

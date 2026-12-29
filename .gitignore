@@ -132,9 +132,9 @@ dmypy.json
 /config
 /dict
 /log
-/wlan_sec_test_tool/config/settings.json
-/wlan_sec_test_tool/log/
-/wlan_sec_test_tool/dict/
+/tool/config/settings.json
+/tool/log/
+/tool/dict/
 
 # Passwords file
 passwords.txt

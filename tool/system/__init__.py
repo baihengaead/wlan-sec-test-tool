@@ -4,7 +4,7 @@
 核心功能：导出跨平台单实例锁接口。
 创建人：白恒aead
 """
-from wlan_sec_test_tool.system.mutex import (
+from tool.system.mutex import (
     MACOS_LOCK_FILE,
     MUTEX_NAME,
     POSIX_LOCK_FILE,

@@ -15,17 +15,17 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from wlan_sec_test_tool.backend.macos import parse_system_profiler_output
-from wlan_sec_test_tool.config.settings import ProjectPaths, SettingsStore
-from wlan_sec_test_tool.core.errors import PasswordSourceError
-from wlan_sec_test_tool.core.logger import AppLogger
-from wlan_sec_test_tool.core.models import AppSettings, TestEventType, TestOutcome
-from wlan_sec_test_tool.core.passwords import (
+from tool.backend.macos import parse_system_profiler_output
+from tool.config.settings import ProjectPaths, SettingsStore
+from tool.core.errors import PasswordSourceError
+from tool.core.logger import AppLogger
+from tool.core.models import AppSettings, TestEventType, TestOutcome
+from tool.core.passwords import (
     iter_password_candidates,
     load_json_passwords,
     load_text_passwords,
 )
-from wlan_sec_test_tool.core.tester import ConnectionTester, TestControl
+from tool.core.tester import ConnectionTester, TestControl
 
 
 class FakeConst:
@@ -90,8 +90,8 @@ class FakeApi:
 def _patch_sleeps():
     """同时屏蔽 tester 与 wifi_backend 内的时间等待。"""
     return (
-        mock.patch("wlan_sec_test_tool.core.tester.time.sleep"),
-        mock.patch("wlan_sec_test_tool.core.wifi_backend.time.sleep"),
+        mock.patch("tool.core.tester.time.sleep"),
+        mock.patch("tool.core.wifi_backend.time.sleep"),
     )
 
 

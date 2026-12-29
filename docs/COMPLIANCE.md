@@ -70,7 +70,7 @@
 
 ### CLI 授权确认参数
 
-`wlan_sec_test_tool/cli/` 中，`test` 子命令必须显式传入 `--i-am-authorized`：
+`tool/cli/` 中，`test` 子命令必须显式传入 `--i-am-authorized`：
 
 ```bash
 wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA2PSK --i-am-authorized
@@ -82,7 +82,7 @@ wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA
 
 ### GUI 合规提示
 
-`wlan_sec_test_tool/gui/app.py` 启动主窗口时：
+`tool/gui/app.py` 启动主窗口时：
 
 - 在日志区输出合规声明提示。
 - 不弹出确认对话框，直接进入主界面；程序不会自动打开浏览器，完整声明见本文档。

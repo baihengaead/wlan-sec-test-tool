@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from wlan_sec_test_tool.core.errors import ConfigError
-from wlan_sec_test_tool.core.models import AppSettings
+from tool.core.errors import ConfigError
+from tool.core.models import AppSettings
 
 
 @dataclass(frozen=True)

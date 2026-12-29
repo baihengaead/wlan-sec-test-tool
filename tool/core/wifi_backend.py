@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from wlan_sec_test_tool.core.errors import WiFiBackendError
+from tool.core.errors import WiFiBackendError
 
 
 @dataclass(frozen=True)
@@ -44,7 +44,7 @@ def load_wifi_api(*, allow_linux: bool = False) -> WiFiApi:
     system = platform.system()
     if system == "Darwin":
         try:
-            from wlan_sec_test_tool.backend.macos import MacOSConst, MacOSProfile, MacOSWiFi
+            from tool.backend.macos import MacOSConst, MacOSProfile, MacOSWiFi
         except ImportError as exc:
             raise WiFiBackendError("缺少 macOS Wi-Fi 后端模块：wifi_macos.py。") from exc
 

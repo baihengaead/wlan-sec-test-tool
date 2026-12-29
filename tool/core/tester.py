@@ -10,13 +10,13 @@ import threading
 import time
 from typing import Any, Callable, Iterable
 
-from wlan_sec_test_tool.core.models import (
+from tool.core.models import (
     SourceType,
     TestEvent,
     TestEventType,
     TestOutcome,
 )
-from wlan_sec_test_tool.core.wifi_backend import WiFiApi, connect_once
+from tool.core.wifi_backend import WiFiApi, connect_once
 
 
 class TestControl:

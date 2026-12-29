@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 
-from wlan_sec_test_tool.cli.parser import build_parser
+from tool.cli.parser import build_parser
 
 
 def run_cli_command(argv: list[str] | None = None, default_to_shell: bool = True) -> int:

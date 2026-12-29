@@ -4,6 +4,6 @@
 核心功能：导出路径与设置存储接口。
 创建人：白恒aead
 """
-from wlan_sec_test_tool.config.settings import ProjectPaths, SettingsStore
+from tool.config.settings import ProjectPaths, SettingsStore
 
 __all__ = ["ProjectPaths", "SettingsStore"]

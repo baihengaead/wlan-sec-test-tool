@@ -20,7 +20,7 @@
 |------|-----------|----------------|---------|
 | Windows | [pywifi](https://github.com/baihengaead/pywifi) | `win` | pywifi、comtypes>=1.1.14、pywin32>=306 |
 | Linux（实验性） | pywifi | `linux` | pywifi |
-| macOS | 内置 `wlan_sec_test_tool/backend/macos.py`（CoreWLAN，兼容入口 `wifi_macos.py`） | `macos` | pyobjc-core>=10.0、pyobjc-framework-CoreWLAN>=10.0 |
+| macOS | 内置 `tool/backend/macos.py`（CoreWLAN，兼容入口 `wifi_macos.py`） | `macos` | pyobjc-core>=10.0、pyobjc-framework-CoreWLAN>=10.0 |
 | 打包构建 | — | `build` | pyinstaller>=6.9.0 |
 
 安装示例（会同时安装 CLI 入口 `wstt`）：
@@ -50,20 +50,20 @@ pip install -e ".[build]"
 
 | 入口 | Windows | Linux | macOS |
 |------|---------|-------|-------|
-| GUI：`python -m wlan_sec_test_tool` | ✅ | ✅（实验性） | ✅ |
-| CLI：`wstt` / `python -m wlan_sec_test_tool.cli` | ✅ | ❌（明确拒绝） | ✅ |
+| GUI：`python -m tool` | ✅ | ✅（实验性） | ✅ |
+| CLI：`wstt` / `python -m tool.cli` | ✅ | ❌（明确拒绝） | ✅ |
 
 入口选择逻辑：
 
-- `platform.system() == "Darwin"` → 加载 `wlan_sec_test_tool.backend.macos` 的 `MacOSWiFi` / `MacOSConst` / `MacOSProfile`
+- `platform.system() == "Darwin"` → 加载 `tool.backend.macos` 的 `MacOSWiFi` / `MacOSConst` / `MacOSProfile`
 - GUI 在 Windows / Linux → 加载 `pywifi` 的 `PyWiFi` / `const` / `Profile`
 - CLI 在 Windows → 加载 `pywifi`；在 Linux 下明确拒绝运行（保持原有行为）
 
 ---
 
-## macOS 后端：`wlan_sec_test_tool/backend/macos.py`
+## macOS 后端：`tool/backend/macos.py`
 
-macOS 13 起 `airport` 工具已废弃、macOS 15 起被移除，因此项目内置 `wlan_sec_test_tool/backend/macos.py`（根目录 `wifi_macos.py` 为兼容薄入口）提供与 pywifi 兼容的接口，无需 pywifi：
+macOS 13 起 `airport` 工具已废弃、macOS 15 起被移除，因此项目内置 `tool/backend/macos.py`（根目录 `wifi_macos.py` 为兼容薄入口）提供与 pywifi 兼容的接口，无需 pywifi：
 
 - **主动扫描**：通过 `pyobjc-framework-CoreWLAN` 调用 `CWWiFiClient` 的 `scanForNetworksWithName_error_` 刷新系统缓存；若已授权定位服务可直接获取 SSID / BSSID，否则回退到 `system_profiler`。
 - **状态查询与连接**：通过 `networksetup -getairportnetwork`、`-setairportnetwork`、`-setairportpower` 实现断开、连接与状态判断。
@@ -96,6 +96,6 @@ macOS 13 起 `airport` 工具已废弃、macOS 15 起被移除，因此项目内
 
 ## 打包分发
 
-通过 `pip install -e ".[build]"` 安装可选的 `build` 依赖组（`pyinstaller>=6.9.0`），即可使用 PyInstaller 将 GUI 或 CLI 打包为独立可执行文件；打包时请包含整个 `wlan_sec_test_tool` 包（界面代码在 `wlan_sec_test_tool/gui/`，macOS 后端在 `wlan_sec_test_tool/backend/macos.py`，根目录同名脚本为兼容入口），并完整保留 `LICENSE` 与合规免责声明。
+通过 `pip install -e ".[build]"` 安装可选的 `build` 依赖组（`pyinstaller>=6.9.0`），即可使用 PyInstaller 将 GUI 或 CLI 打包为独立可执行文件；打包时请包含整个 `tool` 包（界面代码在 `tool/gui/`，macOS 后端在 `tool/backend/macos.py`，根目录同名脚本为兼容入口），并完整保留 `LICENSE` 与合规免责声明。
 
 *最后更新时间：2026-12-28*

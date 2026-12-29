@@ -1,6 +1,6 @@
 # GUI 使用文档
 
-图形界面启动入口为 `python -m wlan_sec_test_tool`，业务实现在 `wlan_sec_test_tool/gui/`；界面布局与样式位于 `wlan_sec_test_tool/gui/ui_main_window.py`，窗口标题：`无线网络安全测试工具 v1.3.1 by 白恒aead`。
+图形界面启动入口为 `python -m tool`，业务实现在 `tool/gui/`；界面布局与样式位于 `tool/gui/ui_main_window.py`，窗口标题：`无线网络安全测试工具 v1.3.1 by 白恒aead`。
 
 > ⚠️ 仅限学习研究、授权安全测试或本人拥有并控制的无线网络检查，详见 [合规说明](COMPLIANCE.md)。
 
@@ -11,10 +11,10 @@
 在项目根目录执行：
 
 ```bash
-python -m wlan_sec_test_tool
+python -m tool
 ```
 
-> 界面实现位于 `wlan_sec_test_tool/gui/`：`app.py` 负责启动与单实例锁，`main_window.py` 负责界面状态机与日志渲染，`controller.py` 负责业务调度，`bridge.py` 负责跨线程信号，`ui_main_window.py` 包含界面布局、控件与 QSS 样式。详见 [工程结构与使用说明](ARCHITECTURE.md)。
+> 界面实现位于 `tool/gui/`：`app.py` 负责启动与单实例锁，`main_window.py` 负责界面状态机与日志渲染，`controller.py` 负责业务调度，`bridge.py` 负责跨线程信号，`ui_main_window.py` 包含界面布局、控件与 QSS 样式。详见 [工程结构与使用说明](ARCHITECTURE.md)。
 
 启动后会自动完成：
 

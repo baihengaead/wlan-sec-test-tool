@@ -14,19 +14,19 @@ from typing import Any, Iterator
 
 from PySide6.QtWidgets import QFileDialog, QWidget
 
-from wlan_sec_test_tool.config.settings import ProjectPaths, SettingsStore
-from wlan_sec_test_tool.core.errors import ConfigError, WiFiBackendError
-from wlan_sec_test_tool.core.logger import AppLogger
-from wlan_sec_test_tool.core.models import AppSettings, TestEvent, TestOutcome
-from wlan_sec_test_tool.core.passwords import load_json_passwords, load_text_passwords
-from wlan_sec_test_tool.core.tester import ConnectionTester, TestControl
-from wlan_sec_test_tool.core.wifi_backend import (
+from tool.config.settings import ProjectPaths, SettingsStore
+from tool.core.errors import ConfigError, WiFiBackendError
+from tool.core.logger import AppLogger
+from tool.core.models import AppSettings, TestEvent, TestOutcome
+from tool.core.passwords import load_json_passwords, load_text_passwords
+from tool.core.tester import ConnectionTester, TestControl
+from tool.core.wifi_backend import (
     WiFiApi,
     get_interfaces,
     load_wifi_api,
 )
-from wlan_sec_test_tool.gui.bridge import GuiBridge
-from wlan_sec_test_tool.gui.ui_main_window import Ui_MainWindow
+from tool.gui.bridge import GuiBridge
+from tool.gui.ui_main_window import Ui_MainWindow
 
 
 class WiFiController:

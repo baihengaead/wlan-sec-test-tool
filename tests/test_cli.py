@@ -13,8 +13,8 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from wlan_sec_test_tool.cli.main import main, run_cli_command
-from wlan_sec_test_tool.cli.parser import build_parser
+from tool.cli.main import main, run_cli_command
+from tool.cli.parser import build_parser
 
 
 class FakeConst:
@@ -159,8 +159,8 @@ class CommandTests(unittest.TestCase):
         api = FakeApi(iface)
         out = io.StringIO()
         with (
-            mock.patch("wlan_sec_test_tool.cli.commands.load_wifi_api", return_value=api),
-            mock.patch("wlan_sec_test_tool.core.wifi_backend.time.sleep"),
+            mock.patch("tool.cli.commands.load_wifi_api", return_value=api),
+            mock.patch("tool.core.wifi_backend.time.sleep"),
             redirect_stdout(out),
         ):
             code = run_cli_command(
@@ -183,9 +183,9 @@ class CommandTests(unittest.TestCase):
             password_file.write_text("wrong\nright\n", encoding="utf-8")
             out = io.StringIO()
             with (
-                mock.patch("wlan_sec_test_tool.cli.commands.load_wifi_api", return_value=api),
-                mock.patch("wlan_sec_test_tool.core.tester.time.sleep"),
-                mock.patch("wlan_sec_test_tool.core.wifi_backend.time.sleep"),
+                mock.patch("tool.cli.commands.load_wifi_api", return_value=api),
+                mock.patch("tool.core.tester.time.sleep"),
+                mock.patch("tool.core.wifi_backend.time.sleep"),
                 redirect_stdout(out),
             ):
                 code = run_cli_command(
@@ -220,9 +220,9 @@ class CommandTests(unittest.TestCase):
             password_file.write_text("one\ntwo\n", encoding="utf-8")
             out = io.StringIO()
             with (
-                mock.patch("wlan_sec_test_tool.cli.commands.load_wifi_api", return_value=api),
-                mock.patch("wlan_sec_test_tool.core.tester.time.sleep"),
-                mock.patch("wlan_sec_test_tool.core.wifi_backend.time.sleep"),
+                mock.patch("tool.cli.commands.load_wifi_api", return_value=api),
+                mock.patch("tool.core.tester.time.sleep"),
+                mock.patch("tool.core.wifi_backend.time.sleep"),
                 redirect_stdout(out),
             ):
                 code = run_cli_command(
@@ -254,8 +254,8 @@ class CommandTests(unittest.TestCase):
             out = io.StringIO()
             err = io.StringIO()
             with (
-                mock.patch("wlan_sec_test_tool.cli.commands.load_wifi_api", return_value=api),
-                mock.patch("wlan_sec_test_tool.core.tester.time.sleep"),
+                mock.patch("tool.cli.commands.load_wifi_api", return_value=api),
+                mock.patch("tool.core.tester.time.sleep"),
                 redirect_stdout(out),
                 redirect_stderr(err),
             ):

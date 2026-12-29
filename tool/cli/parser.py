@@ -9,8 +9,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-from wlan_sec_test_tool import __version__
-from wlan_sec_test_tool.core.models import DEFAULT_DICT_FILE, DEFAULT_PASSWORD_FILE, SECURITY_CHOICES
+from tool import __version__
+from tool.core.models import DEFAULT_DICT_FILE, DEFAULT_PASSWORD_FILE, SECURITY_CHOICES
 
 APP_VERSION = __version__
 SECURITY_NOTICE = """安全测试说明：
@@ -128,7 +128,7 @@ def build_parser(default_to_shell: bool = True) -> argparse.ArgumentParser:
     返回：
         参数解析器。
     """
-    from wlan_sec_test_tool.cli.commands import cmd_interfaces, cmd_scan, cmd_shell, cmd_test
+    from tool.cli.commands import cmd_interfaces, cmd_scan, cmd_shell, cmd_test
 
     parser = ChineseArgumentParser(
         prog="wlan-sec-test-tool-cli",

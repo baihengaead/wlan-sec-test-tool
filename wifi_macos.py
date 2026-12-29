@@ -1,12 +1,12 @@
 # -*- coding: UTF-8 -*-
 """
 文件说明：macOS WiFi 后端兼容薄入口。
-核心功能：重导出 wlan_sec_test_tool.backend.macos 的公开接口，兼容旧导入路径。
+核心功能：重导出 tool.backend.macos 的公开接口，兼容旧导入路径。
 创建人：白恒aead
 """
 from __future__ import annotations
 
-from wlan_sec_test_tool.backend.macos import (
+from tool.backend.macos import (
     HAS_COREWLAN,
     MacOSConst,
     MacOSProfile,

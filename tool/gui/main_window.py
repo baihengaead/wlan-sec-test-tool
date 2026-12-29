@@ -13,12 +13,12 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QCloseEvent, QTextCursor
 from PySide6.QtWidgets import QMainWindow, QMessageBox
 
-from wlan_sec_test_tool.config.settings import ProjectPaths, SettingsStore
-from wlan_sec_test_tool.core.logger import AppLogger
-from wlan_sec_test_tool.core.models import TestEvent, TestEventType
-from wlan_sec_test_tool.gui.bridge import GuiBridge
-from wlan_sec_test_tool.gui.controller import WiFiController
-from wlan_sec_test_tool.gui.ui_main_window import Ui_MainWindow
+from tool.config.settings import ProjectPaths, SettingsStore
+from tool.core.logger import AppLogger
+from tool.core.models import TestEvent, TestEventType
+from tool.gui.bridge import GuiBridge
+from tool.gui.controller import WiFiController
+from tool.gui.ui_main_window import Ui_MainWindow
 
 ALLOWED_LOG_COLORS = {"black", "red", "green", "blue", "orange"}
 

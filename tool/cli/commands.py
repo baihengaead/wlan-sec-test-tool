@@ -13,16 +13,16 @@ import time
 from pathlib import Path
 from typing import Any, Iterator
 
-from wlan_sec_test_tool.cli.parser import (
+from tool.cli.parser import (
     AUTHORIZED_TEST_COMMAND_EXAMPLE,
     SECURITY_NOTICE,
     SHELL_HELP,
 )
-from wlan_sec_test_tool.core.errors import AuthorizationError, TestingError
-from wlan_sec_test_tool.core.models import TestEvent, TestEventType, TestOutcome
-from wlan_sec_test_tool.core.passwords import iter_password_candidates
-from wlan_sec_test_tool.core.tester import ConnectionTester, TestControl
-from wlan_sec_test_tool.core.wifi_backend import (
+from tool.core.errors import AuthorizationError, TestingError
+from tool.core.models import TestEvent, TestEventType, TestOutcome
+from tool.core.passwords import iter_password_candidates
+from tool.core.tester import ConnectionTester, TestControl
+from tool.core.wifi_backend import (
     clean_one_line,
     get_interfaces,
     load_wifi_api,
@@ -251,7 +251,7 @@ def cmd_shell(args: argparse.Namespace) -> int:
     返回：
         退出码。
     """
-    from wlan_sec_test_tool.cli.main import run_cli_command
+    from tool.cli.main import run_cli_command
 
     print(SECURITY_NOTICE)
     print("")

@@ -43,9 +43,9 @@
 | 分类 | 技术 |
 |------|------|
 | **开发语言** | Python 3.11+（推荐 3.11.9） |
-| **GUI** | PySide6 ≥ 6.7.2（界面布局与样式内置于 `wlan_sec_test_tool/gui/ui_main_window.py`） |
+| **GUI** | PySide6 ≥ 6.7.2（界面布局与样式内置于 `tool/gui/ui_main_window.py`） |
 | **无线后端（Windows / Linux）** | [pywifi](https://github.com/baihengaead/pywifi)、comtypes（Windows）、pywin32（Windows 互斥锁） |
-| **无线后端（macOS）** | 内置 `wlan_sec_test_tool/backend/macos.py`（兼容入口 `wifi_macos.py`）、CoreWLAN、system_profiler、networksetup |
+| **无线后端（macOS）** | 内置 `tool/backend/macos.py`（兼容入口 `wifi_macos.py`）、CoreWLAN、system_profiler、networksetup |
 | **CLI** | argparse（中文帮助）、`wlan-sec-test-tool-cli` / `wstt` 入口 |
 | **依赖与打包** | pyobjc-framework-CoreWLAN、PyInstaller ≥ 6.9.0（`build` 可选依赖） |
 | **许可证** | MIT License |
@@ -88,7 +88,7 @@ pip install -e ".[macos]"
 在项目根目录执行：
 
 ```bash
-python -m wlan_sec_test_tool
+python -m tool
 ```
 
 ✅ 启动后日志区会输出合规声明，再依次「扫描WiFi」→ 选择目标 WiFi → 选择密码本 →「开始」
@@ -103,7 +103,7 @@ wstt scan --iface-index 0
 wstt test --ssid "你的WiFi名称" --password-file passwords.txt --security WPA2PSK --i-am-authorized
 
 # 未安装时也可直接使用模块入口
-python -m wlan_sec_test_tool.cli interfaces
+python -m tool.cli interfaces
 ```
 
 ⚠️ `test` 子命令必须携带 `--i-am-authorized`，否则拒绝运行。
@@ -127,7 +127,7 @@ wifi-crack-tools/
 ├── 📄 LICENSE                        # MIT 开源协议
 ├── 📄 requirements.txt               # 公共 GUI 依赖（PySide6）
 ├── 🐍 wifi_macos.py                  # macOS 后端兼容薄入口
-├── 📦 wlan_sec_test_tool/            # 核心包
+├── 📦 tool/            # 核心包
 │   ├── core/                         # 模型、异常、日志、密码源、后端抽象、测试服务
 │   ├── config/                       # 路径与 settings.json 存储
 │   ├── backend/                      # macOS 后端实现（macos.py）
@@ -135,7 +135,7 @@ wifi-crack-tools/
 │   ├── gui/                          # 界面代码、信号桥、控制器、主窗口与启动流程
 │   ├── system/                       # 跨平台单实例锁
 │   ├── __init__.py                   # 版本号与公共常量
-│   └── __main__.py                   # python -m wlan_sec_test_tool 入口
+│   └── __main__.py                   # python -m tool 入口
 ├── 🧪 tests/                         # 标准库 unittest 单元测试
 └── 📂 docs/                          # 详细文档
     ├── ARCHITECTURE.md               # 工程结构、新旧文件对应与二次开发说明
@@ -151,15 +151,15 @@ wifi-crack-tools/
 
 ### 🔁 旧文件去哪了？
 
-旧单体脚本中的业务实现已全部迁移到 `wlan_sec_test_tool/` 包内，旧入口脚本 `wlan_sec_test_tool.py`、`wlan_sec_test_tool_cli.py` 与旧界面模块 `wlan_sec_test_tool_gui.py` 已删除，统一使用 `python -m ...` 启动；根目录仅保留一个用于兼容旧导入的薄入口 `wifi_macos.py`：
+旧单体脚本中的业务实现已全部迁移到 `tool/` 包内，旧入口脚本 `wlan_sec_test_tool.py`、`wlan_sec_test_tool_cli.py` 与旧界面模块 `wlan_sec_test_tool_gui.py` 已删除，统一使用 `python -m ...` 启动；根目录仅保留一个用于兼容旧导入的薄入口 `wifi_macos.py`：
 
 | 旧文件 | 新位置 | 根目录文件现状 |
 |--------|--------|----------------|
-| `wlan_sec_test_tool.py` | `wlan_sec_test_tool/gui/` | 已删除，使用 `python -m wlan_sec_test_tool` |
-| `wlan_sec_test_tool_cli.py` | `wlan_sec_test_tool/cli/` | 已删除，使用 `python -m wlan_sec_test_tool.cli` |
-| `wlan_sec_test_tool_gui.py` | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，直接导入包内模块 |
-| `wlan_sec_test_tool_gui.ui` | `wlan_sec_test_tool/gui/ui_main_window.py` | 已删除，布局与 QSS 样式已内嵌到包内界面模块 |
-| `wifi_macos.py` | `wlan_sec_test_tool/backend/macos.py` | 仅重导出 macOS 后端类 |
+| `wlan_sec_test_tool.py` | `tool/gui/` | 已删除，使用 `python -m tool` |
+| `wlan_sec_test_tool_cli.py` | `tool/cli/` | 已删除，使用 `python -m tool.cli` |
+| `wlan_sec_test_tool_gui.py` | `tool/gui/ui_main_window.py` | 已删除，直接导入包内模块 |
+| `wlan_sec_test_tool_gui.ui` | `tool/gui/ui_main_window.py` | 已删除，布局与 QSS 样式已内嵌到包内界面模块 |
+| `wifi_macos.py` | `tool/backend/macos.py` | 仅重导出 macOS 后端类 |
 
 若确认不再需要 `wifi_macos` 的旧导入路径，可删除该文件并同步清理 `pyproject.toml` 的 `py-modules`，详见 [工程结构与使用说明](docs/ARCHITECTURE.md)。
 
