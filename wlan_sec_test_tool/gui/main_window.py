@@ -120,21 +120,9 @@ class MainWindow(QMainWindow):
         self.bridge.state_changed.connect(self._apply_state)
         self.bridge.test_event.connect(self._on_test_event)
         self.bridge.test_finished.connect(self._on_test_finished)
-        self.bridge.show_info.connect(
-            lambda title, message: self._show_message(
-                QMessageBox.Icon.Information, title, message
-            )
-        )
-        self.bridge.show_warning.connect(
-            lambda title, message: self._show_message(
-                QMessageBox.Icon.Warning, title, message
-            )
-        )
-        self.bridge.show_error.connect(
-            lambda title, message: self._show_message(
-                QMessageBox.Icon.Critical, title, message
-            )
-        )
+        self.bridge.show_info.connect(self._on_show_info)
+        self.bridge.show_warning.connect(self._on_show_warning)
+        self.bridge.show_error.connect(self._on_show_error)
 
     def start_hardware(self) -> None:
         """初始化无线硬件与网卡列表，由启动流程异步调用。"""
@@ -362,6 +350,33 @@ class MainWindow(QMainWindow):
             outcome: 测试结果标识。
         """
         self.statusBar().showMessage(f"测试已结束（{outcome}）")
+
+    def _on_show_info(self, title: str, message: str) -> None:
+        """显示信息提示框。
+
+        参数：
+            title: 标题。
+            message: 文本内容。
+        """
+        self._show_message(QMessageBox.Icon.Information, title, message)
+
+    def _on_show_warning(self, title: str, message: str) -> None:
+        """显示警告提示框。
+
+        参数：
+            title: 标题。
+            message: 文本内容。
+        """
+        self._show_message(QMessageBox.Icon.Warning, title, message)
+
+    def _on_show_error(self, title: str, message: str) -> None:
+        """显示错误提示框。
+
+        参数：
+            title: 标题。
+            message: 文本内容。
+        """
+        self._show_message(QMessageBox.Icon.Critical, title, message)
 
     def _show_message(self, icon: QMessageBox.Icon, title: str, message: str) -> None:
         """显示置顶消息框。
