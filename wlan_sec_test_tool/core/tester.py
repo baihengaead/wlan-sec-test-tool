@@ -293,7 +293,7 @@ class ConnectionTester:
             event_type: 事件类型。
             kwargs: 事件附加字段。
         """
-        self.on_event(TestEvent(event_type=event_type, ssid=self.ssid, **kwargs))
+        self.on_event(TestEvent(type=event_type, ssid=self.ssid, **kwargs))
 
 
 __all__ = ["ConnectionTester", "TestControl"]
