@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QFileDialog, QWidget
 from tool.config.settings import ProjectPaths, SettingsStore
 from tool.core.errors import ConfigError, WiFiBackendError
 from tool.core.logger import AppLogger
-from tool.core.models import AppSettings, TestEvent, TestOutcome
+from tool.core.models import AppSettings, TestEvent, TestOutcome, resolve_security_selection
 from tool.core.passwords import load_json_passwords, load_text_passwords
 from tool.core.tester import ConnectionTester, TestControl
 from tool.core.wifi_backend import (
@@ -248,7 +248,10 @@ class WiFiController:
 
         iface = self._interfaces[self._resolve_interface_index()]
         ssid = self.ui.cbo_wifi_name.currentText()
-        security = self.ui.cbo_security_type.currentText()
+        security = resolve_security_selection(
+            self.ui.cbo_security_type.currentIndex(),
+            self.ui.cbo_security_type.currentText(),
+        )
         password_path = self.paths.resolve_password_file(self.settings.pwd_txt_path)
         dict_path = self.paths.pwd_dict_file
         scanned_profile = self._scanned_profiles.get(ssid)

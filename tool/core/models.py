@@ -68,6 +68,21 @@ class AppSettings:
         }
 
 
+def resolve_security_selection(index: int, text: str) -> str:
+    """将界面安全类型下拉选择转换为核心层安全类型标识。
+
+    参数：
+        index: 下拉框当前序号，0 表示自动识别。
+        text: 下拉框当前文本。
+    返回：
+        安全类型标识，自动模式统一返回 auto。
+    """
+    normalized = text.strip()
+    if index <= 0 or normalized in ("auto", "——自动——"):
+        return "auto"
+    return normalized
+
+
 def _to_positive_float(value: Any, default: float) -> float:
     """将配置值转为正浮点数，非法时返回默认值。
 
@@ -144,6 +159,7 @@ __all__ = [
     "DEFAULT_SCAN_TIME",
     "SECURITY_CHOICES",
     "SourceType",
+    "resolve_security_selection",
     "TestEvent",
     "TestEventType",
     "TestOutcome",

@@ -19,13 +19,19 @@ from tool.backend.macos import parse_system_profiler_output
 from tool.config.settings import ProjectPaths, SettingsStore
 from tool.core.errors import PasswordSourceError
 from tool.core.logger import AppLogger
-from tool.core.models import AppSettings, TestEventType, TestOutcome
+from tool.core.models import (
+    AppSettings,
+    TestEventType,
+    TestOutcome,
+    resolve_security_selection,
+)
 from tool.core.passwords import (
     iter_password_candidates,
     load_json_passwords,
     load_text_passwords,
 )
 from tool.core.tester import ConnectionTester, TestControl
+from tool.core.wifi_backend import build_profile
 
 
 class FakeConst:
@@ -93,6 +99,31 @@ def _patch_sleeps():
         mock.patch("tool.core.tester.time.sleep"),
         mock.patch("tool.core.wifi_backend.time.sleep"),
     )
+
+
+class SecuritySelectionTests(unittest.TestCase):
+    """界面安全类型选择与 profile 构建测试。"""
+
+    def test_auto_selection_normalizes_to_auto(self) -> None:
+        self.assertEqual(resolve_security_selection(0, "——自动——"), "auto")
+        self.assertEqual(resolve_security_selection(-1, "——自动——"), "auto")
+        self.assertEqual(resolve_security_selection(4, "WPA2PSK"), "WPA2PSK")
+
+    def test_build_profile_auto_uses_scanned_profile(self) -> None:
+        class ScannedNetwork:
+            ssid = "demo"
+            auth = 0
+            akm = [4]
+            cipher = 0
+
+        profile = build_profile(FakeApi(), "demo", "right", "auto", ScannedNetwork())
+        self.assertEqual(profile.ssid, "demo")
+        self.assertEqual(profile.akm, [4])
+        self.assertEqual(profile.key, "right")
+
+    def test_build_profile_manual_security_uses_akm(self) -> None:
+        profile = build_profile(FakeApi(), "demo", "right", "WPA2PSK", None)
+        self.assertEqual(profile.akm, FakeConst.AKM_TYPE_WPA2PSK)
 
 
 class SettingsTests(unittest.TestCase):
