@@ -2,25 +2,22 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
-  <property name="windowModality">
-   <enum>Qt::WindowModality::WindowModal</enum>
-  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>700</width>
-    <height>720</height>
+    <width>740</width>
+    <height>780</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>560</width>
-    <height>600</height>
+    <width>640</width>
+    <height>680</height>
    </size>
   </property>
   <property name="windowTitle">
-   <string>无线网络安全测试工具v1.3.1 by 白恒aead</string>
+   <string>无线网络安全测试工具 v1.3.1 by 白恒aead</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QMainWindow, #centralwidget {
@@ -30,67 +27,100 @@
     font-size: 13px;
 }
 #headerCard {
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #1D4ED8, stop:1 #3B82F6);
-    border: none;
-    border-radius: 12px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1D4ED8, stop:0.55 #2563EB, stop:1 #3B82F6);
+    border: 1px solid #1E40AF;
+    border-radius: 14px;
 }
 #lbl_title {
     color: #FFFFFF;
     font-size: 20px;
     font-weight: 700;
+    letter-spacing: 0.5px;
 }
 #lbl_subtitle {
     color: #DBEAFE;
     font-size: 12px;
 }
-#configCard, #logCard {
+#lbl_status {
+    color: #FFFFFF;
+    border-radius: 15px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 84px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background-color: rgba(15, 23, 42, 0.28);
+}
+#lbl_status[statusState="idle"] {
+    background-color: rgba(30, 64, 175, 0.55);
+}
+#lbl_status[statusState="scanning"] {
+    background-color: #0EA5E9;
+}
+#lbl_status[statusState="testing"] {
+    background-color: #4F46E5;
+}
+#lbl_status[statusState="paused"] {
+    background-color: #F59E0B;
+}
+#lbl_status[statusState="stopped"] {
+    background-color: #EF4444;
+}
+#configCard, #pwdCard, #logCard {
     background-color: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 #configCard QLabel {
     color: #334155;
     font-weight: 600;
 }
-#lbl_scan_time, #lbl_connect_time {
-    min-width: 86px;
+#lbl_wifi_name, #lbl_security_type, #lbl_wnic, #lbl_scan_time, #lbl_connect_time {
+    min-width: 84px;
 }
 QComboBox, QDoubleSpinBox {
     background-color: #FFFFFF;
+    color: #0F172A;
     border: 1px solid #CBD5E1;
-    border-radius: 6px;
-    padding: 4px 8px;
-    min-height: 26px;
-    color: #1E293B;
+    border-radius: 8px;
+    padding: 5px 10px;
+    min-height: 28px;
     selection-background-color: #3B82F6;
+    selection-color: #FFFFFF;
 }
 QComboBox:hover, QDoubleSpinBox:hover {
     border: 1px solid #94A3B8;
+    background-color: #F8FAFC;
 }
 QComboBox:focus, QDoubleSpinBox:focus {
-    border: 1px solid #3B82F6;
+    border: 1px solid #2563EB;
+}
+QComboBox:disabled, QDoubleSpinBox:disabled {
+    background-color: #F1F5F9;
+    color: #94A3B8;
+    border-color: #E2E8F0;
 }
 QComboBox::drop-down {
     border: none;
-    width: 24px;
+    width: 26px;
 }
 QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
     background: transparent;
     border: none;
-    width: 16px;
+    width: 18px;
 }
 #lbl_using_pwd_file {
     background-color: #EFF6FF;
     border: 1px solid #BFDBFE;
     border-radius: 8px;
     color: #1E40AF;
-    padding: 6px;
+    padding: 8px 12px;
     font-weight: 600;
 }
 QPushButton {
     border: none;
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 8px 14px;
     min-height: 34px;
     color: #FFFFFF;
     font-weight: 600;
@@ -106,23 +136,86 @@ QPushButton:disabled {
     background-color: #CBD5E1;
     color: #F8FAFC;
 }
-#btn_change_pwd_file { background-color: #64748B; }
-#btn_change_pwd_file:hover { background-color: #475569; }
-#btn_refresh_wifi { background-color: #0EA5E9; }
-#btn_refresh_wifi:hover { background-color: #0284C7; }
-#btn_start { background-color: #2563EB; }
-#btn_start:hover { background-color: #1D4ED8; }
-#btn_pause_or_resume { background-color: #F59E0B; }
-#btn_pause_or_resume:hover { background-color: #D97706; }
-#btn_stop { background-color: #EF4444; }
-#btn_stop:hover { background-color: #DC2626; }
+#btn_change_pwd_file {
+    background-color: #64748B;
+    padding: 8px 16px;
+}
+#btn_change_pwd_file:hover {
+    background-color: #475569;
+}
+#btn_refresh_wifi {
+    background-color: #0EA5E9;
+}
+#btn_refresh_wifi:hover {
+    background-color: #0284C7;
+}
+#btn_refresh_wifi:pressed {
+    background-color: #0369A1;
+}
+#btn_start {
+    background-color: #2563EB;
+}
+#btn_start:hover {
+    background-color: #1D4ED8;
+}
+#btn_start:pressed {
+    background-color: #1E40AF;
+}
+#btn_pause_or_resume {
+    background-color: #F59E0B;
+}
+#btn_pause_or_resume:hover {
+    background-color: #D97706;
+}
+#btn_pause_or_resume:pressed {
+    background-color: #B45309;
+}
+#btn_stop {
+    background-color: #EF4444;
+}
+#btn_stop:hover {
+    background-color: #DC2626;
+}
+#btn_stop:pressed {
+    background-color: #B91C1C;
+}
+#btn_refresh_wifi:disabled, #btn_start:disabled, #btn_pause_or_resume:disabled, #btn_stop:disabled, #btn_change_pwd_file:disabled {
+    background-color: #CBD5E1;
+    color: #F8FAFC;
+}
+#lbl_log_title {
+    color: #0F172A;
+    font-size: 14px;
+    font-weight: 700;
+}
+#btn_clear_log {
+    background-color: transparent;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 3px 10px;
+    min-height: 24px;
+    font-size: 12px;
+    font-weight: 600;
+}
+#btn_clear_log:hover {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    border-color: #BFDBFE;
+}
+#btn_clear_log:pressed {
+    background-color: #DBEAFE;
+}
 #txt_log_msg_info {
     background-color: #FFFFFF;
-    border: none;
+    border: 1px solid #E2E8F0;
     border-radius: 8px;
     color: #1E293B;
+    padding: 6px;
     font-family: "Consolas", "Microsoft YaHei UI", monospace;
     font-size: 12px;
+    selection-background-color: #BFDBFE;
+    selection-color: #0F172A;
 }
 QScrollBar:vertical {
     background: #F1F5F9;
@@ -132,14 +225,23 @@ QScrollBar:vertical {
 QScrollBar::handle:vertical {
     background: #CBD5E1;
     border-radius: 4px;
-    min-height: 20px;
+    min-height: 24px;
 }
 QScrollBar::handle:vertical:hover {
     background: #94A3B8;
 }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
     height: 0px;
-}</string>
+}
+QStatusBar {
+    background-color: transparent;
+    color: #64748B;
+    font-size: 12px;
+}
+QStatusBar::item {
+    border: none;
+}
+</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="mainLayout">
@@ -156,37 +258,60 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
      <number>20</number>
     </property>
     <property name="bottomMargin">
-     <number>20</number>
+     <number>12</number>
     </property>
     <item>
      <widget class="QFrame" name="headerCard">
-      <layout class="QVBoxLayout" name="headerLayout">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <layout class="QHBoxLayout" name="headerLayout" stretch="1,0">
        <property name="spacing">
-        <number>4</number>
+        <number>12</number>
        </property>
        <property name="leftMargin">
-        <number>20</number>
+        <number>22</number>
        </property>
        <property name="topMargin">
-        <number>16</number>
+        <number>18</number>
        </property>
        <property name="rightMargin">
-        <number>20</number>
+        <number>22</number>
        </property>
        <property name="bottomMargin">
-        <number>16</number>
+        <number>18</number>
        </property>
        <item>
-        <widget class="QLabel" name="lbl_title">
-         <property name="text">
-          <string>无线网络安全测试工具</string>
+        <layout class="QVBoxLayout" name="headerTextLayout">
+         <property name="spacing">
+          <number>4</number>
          </property>
-        </widget>
+         <item>
+          <widget class="QLabel" name="lbl_title">
+           <property name="text">
+            <string>无线网络安全测试工具</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lbl_subtitle">
+           <property name="text">
+            <string>v1.3.1  ·  仅限已授权的安全测试与技术学习</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
        </item>
-       <item>
-        <widget class="QLabel" name="lbl_subtitle">
+       <item alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter">
+        <widget class="QLabel" name="lbl_status">
          <property name="text">
-          <string>v1.3.1  ·  仅限已授权的安全测试与技术学习</string>
+          <string>空闲</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignCenter</set>
+         </property>
+         <property name="statusState" stdset="0">
+          <string>idle</string>
          </property>
         </widget>
        </item>
@@ -195,6 +320,9 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
     </item>
     <item>
      <widget class="QFrame" name="configCard">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
       <layout class="QGridLayout" name="formLayout">
        <property name="horizontalSpacing">
         <number>12</number>
@@ -219,9 +347,12 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
          <property name="text">
           <string>WiFi名称:</string>
          </property>
+         <property name="buddy">
+          <cstring>cbo_wifi_name</cstring>
+         </property>
         </widget>
        </item>
-       <item row="0" column="1">
+       <item row="0" column="1" colspan="3">
         <widget class="QComboBox" name="cbo_wifi_name">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
@@ -229,22 +360,45 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="focusPolicy">
-          <enum>Qt::FocusPolicy::NoFocus</enum>
-         </property>
          <property name="editable">
           <bool>true</bool>
          </property>
         </widget>
        </item>
-       <item row="0" column="2">
-        <widget class="QLabel" name="lbl_scan_time">
+       <item row="1" column="0">
+        <widget class="QLabel" name="lbl_security_type">
          <property name="text">
-          <string>扫描时间(s):</string>
+          <string>安全类型:</string>
+         </property>
+         <property name="buddy">
+          <cstring>cbo_security_type</cstring>
          </property>
         </widget>
        </item>
-       <item row="0" column="3">
+       <item row="1" column="1">
+        <widget class="QComboBox" name="cbo_security_type">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="lbl_scan_time">
+         <property name="text">
+          <string>扫描时间:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>dbl_scan_time</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3">
         <widget class="QDoubleSpinBox" name="dbl_scan_time">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -254,12 +408,9 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
          </property>
          <property name="minimumSize">
           <size>
-           <width>88</width>
+           <width>96</width>
            <height>0</height>
           </size>
-         </property>
-         <property name="focusPolicy">
-          <enum>Qt::FocusPolicy::NoFocus</enum>
          </property>
          <property name="decimals">
           <number>1</number>
@@ -273,36 +424,45 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
          <property name="value">
           <double>8.000000000000000</double>
          </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QLabel" name="lbl_security_type">
-         <property name="text">
-          <string>安全类型:</string>
+         <property name="suffix">
+          <string> s</string>
          </property>
         </widget>
        </item>
-       <item row="1" column="1">
-        <widget class="QComboBox" name="cbo_security_type">
+       <item row="2" column="0">
+        <widget class="QLabel" name="lbl_wnic">
+         <property name="text">
+          <string>无线网卡:</string>
+         </property>
+         <property name="buddy">
+          <cstring>cbo_wnic</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QComboBox" name="cbo_wnic">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="focusPolicy">
-          <enum>Qt::FocusPolicy::NoFocus</enum>
-         </property>
         </widget>
        </item>
-       <item row="1" column="2">
+       <item row="2" column="2">
         <widget class="QLabel" name="lbl_connect_time">
          <property name="text">
-          <string>连接间隔(s):</string>
+          <string>连接间隔:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>dbl_connect_time</cstring>
          </property>
         </widget>
        </item>
-       <item row="1" column="3">
+       <item row="2" column="3">
         <widget class="QDoubleSpinBox" name="dbl_connect_time">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -312,12 +472,9 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
          </property>
          <property name="minimumSize">
           <size>
-           <width>88</width>
+           <width>96</width>
            <height>0</height>
           </size>
-         </property>
-         <property name="focusPolicy">
-          <enum>Qt::FocusPolicy::NoFocus</enum>
          </property>
          <property name="decimals">
           <number>1</number>
@@ -331,25 +488,137 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
          <property name="value">
           <double>3.000000000000000</double>
          </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QLabel" name="lbl_wnic">
-         <property name="text">
-          <string>无线网卡:</string>
+         <property name="suffix">
+          <string> s</string>
          </property>
         </widget>
        </item>
-       <item row="2" column="1" colspan="3">
-        <widget class="QComboBox" name="cbo_wnic">
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="pwdCard">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <layout class="QHBoxLayout" name="pwdLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>12</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>12</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lbl_using_pwd_file">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>正在使用密码本: (无)</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="textInteractionFlags">
+          <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_change_pwd_file">
+         <property name="minimumSize">
+          <size>
+           <width>120</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>更换密码本</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="actionBar" native="true">
+      <layout class="QHBoxLayout" name="actionLayout">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="btn_refresh_wifi">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="focusPolicy">
-          <enum>Qt::FocusPolicy::NoFocus</enum>
+         <property name="text">
+          <string>扫描WiFi</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_start">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>开始</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_pause_or_resume">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>暂停</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_stop">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>停止</string>
          </property>
         </widget>
        </item>
@@ -357,80 +626,91 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
      </widget>
     </item>
     <item>
-     <widget class="QLabel" name="lbl_using_pwd_file">
-      <property name="text">
-       <string>正在使用密码本: </string>
-      </property>
-      <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignCenter</set>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <layout class="QHBoxLayout" name="buttonLayout">
-      <property name="spacing">
-       <number>10</number>
-      </property>
-      <item>
-       <widget class="QPushButton" name="btn_change_pwd_file">
-        <property name="text">
-         <string>更换密码本</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="btn_refresh_wifi">
-        <property name="text">
-         <string>扫描WiFi</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="btn_start">
-        <property name="text">
-         <string>开始</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="btn_pause_or_resume">
-        <property name="text">
-         <string>暂停</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="btn_stop">
-        <property name="text">
-         <string>停止</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </item>
-    <item>
      <widget class="QFrame" name="logCard">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>1</verstretch>
+       </sizepolicy>
+      </property>
       <layout class="QVBoxLayout" name="logLayout">
+       <property name="spacing">
+        <number>8</number>
+       </property>
        <property name="leftMargin">
-        <number>10</number>
+        <number>16</number>
        </property>
        <property name="topMargin">
-        <number>10</number>
+        <number>12</number>
        </property>
        <property name="rightMargin">
-        <number>10</number>
+        <number>16</number>
        </property>
        <property name="bottomMargin">
-        <number>10</number>
+        <number>14</number>
        </property>
        <item>
-        <widget class="QTextEdit" name="txt_log_msg_info"/>
+        <layout class="QHBoxLayout" name="logHeaderLayout">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_log_title">
+           <property name="text">
+            <string>运行日志</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="logHeaderSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_clear_log">
+           <property name="text">
+            <string>清空日志</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="txt_log_msg_info">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>1</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>220</height>
+          </size>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
        </item>
       </layout>
      </widget>
     </item>
    </layout>
   </widget>
+  <widget class="QStatusBar" name="statusBar"/>
  </widget>
  <resources/>
  <connections/>
