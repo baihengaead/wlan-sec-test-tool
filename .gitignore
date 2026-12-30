@@ -132,6 +132,14 @@ dmypy.json
 /config
 /dict
 /log
+/tool/config/settings.json
+/tool/log/
+/tool/dict/
 
 # Passwords file
 passwords.txt
+
+.workbuddy/
+.codebuddy/
+.idea/
+/beifen
